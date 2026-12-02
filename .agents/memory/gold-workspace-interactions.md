@@ -19,7 +19,13 @@ The user may replace the whole Gold Lab implementation by supplying a new HTML f
 
 **Why:** The user explicitly requested using their code; its PAXG/USDT market trades through the weekend and its available tools differ from the prior implementation.
 
-**How to apply:** Preserve the latest replacement unless the user requests changes to it. Keep Gold Lab changes isolated from the other tabs, preserve the dashboard-to-iframe theme sync when changing HTML, and do not present token prices as identical to spot gold.
+**How to apply:** Preserve the latest replacement unless the user requests changes to it. Keep Gold Lab changes isolated from the other tabs and do not present token prices as identical to spot gold. The user now explicitly requires the supplied HTML to remain completely unchanged: copy it byte-for-byte, with no injected theme bridge or responsive changes. Make platform/mobile adjustments in the surrounding React shell instead.
+
+Preserve the supplied Gold Lab code exactly, even when improving mobile layout.
+
+**Why:** The user explicitly requested: “دون التغير فى اى شىء ف الكود الذى ارسلته لك” while asking for the surrounding platform to work on phones without chart crowding.
+
+**How to apply:** Verify byte equality with the upload. Do not restore the prior injected theme listener; the unchanged upload may not consume theme messages from the host.
 
 Gold Lab should use the main interface's colors rather than the uploaded file's separate brown/gold theme.
 

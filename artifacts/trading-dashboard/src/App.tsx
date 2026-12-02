@@ -347,7 +347,7 @@ function TemplatesPanel({ templates, onLoad, onDelete, onClose }: TemplatesPanel
       onClick={onClose}>
       <div style={{
         background: "hsl(var(--bg2))", border: "1px solid hsl(var(--border2))",
-        borderRadius: 10, width: 420, maxHeight: "70vh", display: "flex", flexDirection: "column",
+        borderRadius: 10, width: 420, maxWidth: "calc(100vw - 24px)", maxHeight: "70dvh", display: "flex", flexDirection: "column",
         boxShadow: "0 24px 60px hsl(222 47% 4% / 0.9)",
       }} onClick={e => e.stopPropagation()}>
         {/* Header */}
@@ -401,7 +401,7 @@ function SaveDialog({ defaultName, onSave, onClose }: { defaultName: string; onS
       onClick={onClose}>
       <div style={{
         background: "hsl(var(--bg2))", border: "1px solid hsl(var(--border2))",
-        borderRadius: 10, width: 340, padding: "20px",
+        borderRadius: 10, width: 340, maxWidth: "calc(100vw - 24px)", padding: "20px",
         boxShadow: "0 24px 60px hsl(222 47% 4% / 0.9)",
       }} onClick={e => e.stopPropagation()}>
         <div style={{ fontSize: 14, fontWeight: 700, color: "hsl(var(--text))", marginBottom: 14 }}>💾 Save Template</div>
@@ -1207,7 +1207,7 @@ export default function App() {
 
   return (
     <ThemeCtx.Provider value={theme}>
-      <div style={{ display: "flex", flexDirection: "column", height: "100vh", overflow: "hidden" }}>
+      <div className="platform-shell">
         {/* Mode tabs */}
         <div className="mode-strip">
           <button className={`mode-tab ${mode === "standard" ? "active" : ""}`} onClick={() => switchMode("standard")}>Standard</button>

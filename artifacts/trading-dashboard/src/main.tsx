@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import App from "./App";
 import { AccessGate } from "./components/auth/AccessGate";
 import "./index.css";
+import "./mobile.css";
 
 const queryClient = new QueryClient();
 

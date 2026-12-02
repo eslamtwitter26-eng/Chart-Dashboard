@@ -1,0 +1,135 @@
+/* Host layout only: never inject styles or scripts into the supplied Gold Lab HTML. */
+.platform-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+  overflow: hidden;
+}
+.gold-lab-frame {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.gold-mobile-controls { display: none; }
+
+@media (max-width: 760px) {
+  html, body, #root { height: 100%; width: 100%; min-width: 0; }
+  body, #root { height: 100dvh; }
+  .platform-shell { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .platform-shell .mode-strip {
+    height: 44px;
+    min-height: 44px;
+    padding: 0 86px 0 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    scroll-padding-inline: 8px;
+  }
+  .platform-shell .mode-strip::-webkit-scrollbar { display: none; }
+  .platform-shell .mode-tab { flex: 0 0 auto; white-space: nowrap; padding: 12px 10px; }
+  .access-logout { top: 5px; right: 6px; height: 34px; max-width: 80px; }
+  .platform-shell .toolbar {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 44px;
+    gap: 6px;
+    padding: 8px;
+    z-index: 100;
+  }
+  .platform-shell .toolbar .logo,
+  .platform-shell .toolbar .toolbar-sep,
+  .platform-shell .toolbar .layout-info { display: none; }
+  .platform-shell .toolbar .dropdown-btn,
+  .platform-shell .toolbar .toolbar-icon-btn,
+  .platform-shell .toolbar .toolbar-action-btn { min-height: 36px; font-size: 11px; }
+  .platform-shell .toolbar .dropdown-btn { min-width: 0; max-width: calc(100vw - 24px); }
+  .platform-shell .dropdown-menu,
+  .platform-shell .indicator-picker-panel,
+  .platform-shell .layout-picker,
+  .platform-shell .dcp {
+    position: fixed;
+    inset: 52px 8px auto 8px;
+    width: auto !important;
+    min-width: 0;
+    max-width: none;
+    max-height: calc(100dvh - 72px) !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 1000;
+  }
+  .platform-shell .dropdown-option,
+  .platform-shell .asset-option,
+  .platform-shell .indicator-picker-option { min-height: 42px; }
+  .platform-shell .chart-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: none !important;
+    grid-auto-rows: max(360px, 68dvh);
+    overflow-y: auto;
+    overflow-x: hidden;
+    align-content: start;
+    gap: 16px;
+    padding: 8px 4px 24px;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+  }
+  .platform-shell .chart-grid > div {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+    min-width: 0;
+    border: 1px solid hsl(var(--border2));
+    border-radius: 8px;
+  }
+  .platform-shell .chart-header { min-height: 40px; height: 40px; }
+  .platform-shell .inline-select-btn { min-height: 36px; max-width: 47vw; }
+  .platform-shell .remove-slot-btn { min-width: 32px; min-height: 36px; }
+  .platform-shell .daily-header-meta { flex: 1 1 100%; flex-wrap: wrap; }
+  .platform-shell .daily-date-text { white-space: normal; }
+  .platform-shell .daily-analysis .analysis-grid { grid-template-columns: minmax(0, 1fr); }
+  .platform-shell .et-card-header { flex-wrap: wrap; }
+  .platform-shell .et-identity { flex: 1 1 110px; }
+  .platform-shell .et-expand { min-height: 36px; }
+  .et-close { min-height: 40px; }
+  .access-screen { padding: 16px; }
+  .access-form input, .platform-shell input, .platform-shell select { font-size: 16px; }
+  .gold-mobile-controls {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 40px;
+    padding: 3px 8px;
+    background: hsl(var(--bg2));
+    border-bottom: 1px solid hsl(var(--border));
+    font-size: 11px;
+    color: hsl(var(--text2));
+  }
+  .gold-mobile-controls button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 5px 9px;
+    border: 1px solid hsl(var(--border2));
+    border-radius: 7px;
+    background: hsl(var(--bg3));
+    color: hsl(var(--text));
+  }
+  .gold-lab-frame--focused {
+    position: fixed;
+    inset: 0;
+    z-index: 11000;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: hsl(var(--bg));
+  }
+}
+
+@media (max-width: 760px) and (orientation: landscape) {
+  .platform-shell .chart-grid { grid-auto-rows: max(300px, 80dvh); }
+}

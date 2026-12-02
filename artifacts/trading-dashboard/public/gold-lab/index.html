@@ -983,6 +983,14 @@ html[data-theme="light"] .scalebtns button[aria-pressed="true"] { background: #1
 
 #znsum .znfd { font-size: 12.5px; margin: 6px 0; }
 #znsum .zngr { border: 1px solid var(--line); border-radius: 9px; max-height: 210px; overflow: auto; }
+#znsum .zone { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 10px; margin: 0 0 8px; border-radius: 9px; background: rgba(127,127,127,.08); font-size: 13px; }
+#znsum .zone b { font-size: 14px; } #znsum .zone .up, #znsum .zcn .up { color: #26a69a; } #znsum .zone .dn, #znsum .zcn .dn { color: #ef5350; } #znsum .zone b.up { color: #26a69a; } #znsum .zone b.dn { color: #ef5350; }
+#znsum .zcats { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+#znsum .zcat { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; cursor: pointer; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.06); }
+#znsum .zcat:hover { background: rgba(41,98,255,.1); } #znsum .zcat.on { background: rgba(41,98,255,.16); }
+#znsum .zcn { display: flex; gap: 8px; align-items: center; font-size: 12px; } #znsum .zcn i { font-style: normal; } #znsum .zcn em { font-style: normal; color: var(--mute); background: rgba(255,255,255,.07); border-radius: 9px; padding: 0 8px; }
+#znsum .zcin { background: rgba(0,0,0,.14); } #znsum .zcin .zng1 { padding-inline-start: 18px; }
+#znsum .zgn small { display: block; color: var(--mute); font-size: 11px; margin-top: 2px; }
 #znsum .zng1 { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; cursor: pointer; font-size: 12.5px; border-bottom: 1px solid rgba(255,255,255,.05); }
 #znsum .zng1:hover { background: rgba(41,98,255,.1); } #znsum .zng1.on { background: rgba(41,98,255,.2); }
 #znsum .zng1 em { font-style: normal; color: var(--mute); background: rgba(255,255,255,.06); border-radius: 9px; padding: 0 7px; }
@@ -1045,6 +1053,7 @@ body.wlon .tvmain { margin-right: 320px; }
 #wlp .wlx { border: 0; background: transparent; color: var(--mute); cursor: pointer; opacity: 0; padding: 2px 4px; } #wlp .wlr:hover .wlx { opacity: 1; }
 #wlp .wlhint { font-size: 10.5px; color: var(--mute); padding: 6px 10px; border-top: 1px solid var(--line); }
 #symd [data-s] { position: relative; } #symd .wlst { position: absolute; top: 4px; left: 6px; font-style: normal; font-size: 15px; color: var(--mute); padding: 2px 4px; line-height: 1; }
+#wlp .wlsv { font-style: normal; font-size: 10px; font-weight: 600; padding: 0 5px; border-radius: 6px; background: color-mix(in srgb, var(--acc, #7aa2ff) 18%, transparent); color: var(--acc, #7aa2ff); vertical-align: 1px; }
 #symd .wlst.on { color: #f6c343; } #symd .wlst:hover { color: #f6c343; }
 @media (max-width: 899px) { #wlp { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 62vh; border-radius: 16px; border: 1px solid var(--line); z-index: 2147482000; } #wlp .wlx { opacity: .7; } }
 
@@ -1603,6 +1612,7 @@ html[data-theme="light"] { --mute2: #5d6270; }
 #symd #symlist { max-height: none !important; flex: 1; min-height: 0; overflow: auto; padding: 0 10px 10px; scrollbar-width: thin; }
 #symd .symtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px 6px 8px; margin: 0 -10px; padding-inline: 16px; background: var(--panel, #161a24); }
 #symd .symtabs::-webkit-scrollbar { display: none; }
+#symd .symtabs { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; }
 #symd .symtabs button { white-space: nowrap; border-radius: 20px; padding: 6px 13px; font-size: 12.5px; border-color: transparent; background: rgba(127,127,127,.1); }
 #symd .symtabs button[aria-pressed="true"] { background: var(--acc); color: #fff; }
 #symd .symgh { top: 44px; margin: 10px 0 2px !important; padding: 6px 8px !important; font: 700 11.5px var(--font-ui) !important; color: var(--mute); letter-spacing: .2px; border-bottom: 1px solid rgba(127,127,127,.12); }
@@ -2592,6 +2602,11 @@ body:has(#scan-rd:not([hidden])) :is(.app,.tvpop){visibility:hidden}
 .pch.err .pnm { color: #ff6b78; }
 .chart-wrap.pine-on .scalebtns { bottom: calc(var(--pineh) + 6px); }   /* the main chart's A / L stay on the main chart */
 </style>
+
+<style id="eg-header-cleanup">
+#tvtop .price-block,
+#tvtop #tv-td { display: none !important; }
+</style>
 </head>
 <body>
 <div class="app tv">
@@ -2797,7 +2812,7 @@ body:has(#scan-rd:not([hidden])) :is(.app,.tvpop){visibility:hidden}
   <div class="srcd" id="srcd" hidden>
     <div class="card" role="dialog" aria-label="مصدر الأسعار">
       <h3>مصدر الأسعار</h3>
-      <div class="seg" id="srcseg"><button type="button" data-v="deriv" aria-pressed="false">سيرفر 1</button><button type="button" data-v="bfut" aria-pressed="false">كريبتو</button><button type="button" data-v="meta" aria-pressed="false">سيرفر 2</button><button type="button" data-v="meta2" aria-pressed="false">سيرفر 3</button></div>
+      <div class="seg" id="srcseg"><button type="button" data-v="deriv" aria-pressed="false">سيرفر 1</button><button type="button" data-v="bfut" aria-pressed="false">كريبتو</button><button type="button" data-v="meta" aria-pressed="false">سيرفر 2</button><button type="button" data-v="meta2" aria-pressed="false">سيرفر 3</button><button type="button" data-v="ct" aria-pressed="false">سيرفر 4</button></div>
       <div id="srcoanda">
         <label for="srctok">توكن OANDA API</label>
         <input id="srctok" type="password" autocomplete="off" spellcheck="false" placeholder="xxxxxxxx-xxxxxxxx">
@@ -2820,6 +2835,24 @@ body:has(#scan-rd:not([hidden])) :is(.app,.tvpop){visibility:hidden}
         <input id="mreg" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="vint-hill / london / new-york / singapore">
         <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400"><input type="checkbox" id="mmain" style="width:auto"> اجعله السيرفر الأساسي بدل سيرفر 1</label>
         <p class="hint" id="mhint">بيجيب كل أزواج الحساب (عملات، معادن، مؤشرات، أسهم أمريكية وأوروبية) ويحفظها على الجهاز ده. التوكن بيتحفظ في متصفحك بس. الحساب لازم يكون Deployed ومتصل.</p>
+      </div>
+      <div id="srcct" hidden>
+        <p class="hint">سيرفر 4 بيشتغل بتطبيقك أنت. انسخ البيانات من صفحة التطبيق: <b>Credentials</b> (Client ID و Client Secret) و <b>Sandbox ← Get Token</b> (Access Token و Refresh Token). بتتحفظ في المتصفح ده بس، ومش بتتحط في الملف. الصلاحية قراءة بس.</p>
+        <label for="ctcid">Client ID</label>
+        <input id="ctcid" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="12345_AbCdEf…">
+        <div style="height:10px"></div>
+        <label for="ctsec">Client Secret</label>
+        <input id="ctsec" type="password" dir="ltr" autocomplete="off" spellcheck="false">
+        <div style="height:10px"></div>
+        <label for="ctat">Access Token</label>
+        <input id="ctat" type="password" dir="ltr" autocomplete="off" spellcheck="false">
+        <div style="height:10px"></div>
+        <label for="ctrt">Refresh Token (عشان يتجدد لوحده)</label>
+        <input id="ctrt" type="password" dir="ltr" autocomplete="off" spellcheck="false">
+        <div style="height:10px"></div>
+        <label for="ctlogin">رقم الحساب (اختياري)</label>
+        <input id="ctlogin" type="text" dir="ltr" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="مثلًا 1413507 — لو فاضي: أول حساب Live">
+        <p class="hint" id="ctinfo"></p>
       </div>
       <div class="hint" id="srcbin" hidden></div>
       <div class="msg" id="srcmsg"></div>
@@ -4314,8 +4347,8 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
   // a pane is this page loaded inside the screen-layout grid: #pane=<index>&tf=<timeframe>
   var PANE = null, remoteTf = false, SRC_HTML = null, SCANW = null;
   (function () {
-    var sw0 = /^gold-scanw\|([A-Za-z0-9]+)/.exec(window.name || "");
-    if (sw0) { SCANW = { sym: sw0[1] }; try { Storage.prototype.setItem = function () {}; Storage.prototype.removeItem = function () {}; window.requestAnimationFrame = function () { return 0; }; } catch (e) {} return; }
+    var sw0 = /^gold-scanw\|([A-Za-z0-9_]+)(?:\|\d+\|([a-z0-9]*))?/.exec(window.name || "");
+    if (sw0) { SCANW = { sym: sw0[1], srv: sw0[2] || "" }; try { Storage.prototype.setItem = function () {}; Storage.prototype.removeItem = function () {}; window.requestAnimationFrame = function () { return 0; }; } catch (e) {} return; }
     var m = /[#&]pane=(\d+)/.exec(location.hash), nm = /^gold-pane\|(\d+)\|([0-9A-Za-z]+)/.exec(window.name || "");
     if (m) { var tq = /[#&]tf=([0-9A-Za-z]+)/.exec(location.hash); PANE = { i: +m[1], tf: tq ? tq[1] : null }; }
     else if (nm) PANE = { i: +nm[1], tf: nm[2] };
@@ -4371,6 +4404,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
   /* Owner: paste your MetaApi token here so the page opens with broker data for every visitor with no setup.
      WARNING: anything written here is visible to anyone who opens the file. Use a READ-ONLY token (no trading), limited to this account. */
   var META_PRESET = { token: "eyJhbGciOiJSUzUxMiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiJmZjkyOWYxOTEwYzE1YTczMmQ2ZDIzYTFhM2YwOGYzNSIsImFjY2Vzc1J1bGVzIjpbeyJpZCI6InRyYWRpbmctYWNjb3VudC1tYW5hZ2VtZW50LWFwaSIsIm1ldGhvZHMiOlsidHJhZGluZy1hY2NvdW50LW1hbmFnZW1lbnQtYXBpOnJlc3Q6cHVibGljOio6KiJdLCJyb2xlcyI6WyJyZWFkZXIiXSwicmVzb3VyY2VzIjpbIio6JFVTRVJfSUQkOioiXX0seyJpZCI6Im1ldGFhcGktcmVzdC1hcGkiLCJtZXRob2RzIjpbIm1ldGFhcGktYXBpOnJlc3Q6cHVibGljOio6KiJdLCJyb2xlcyI6WyJyZWFkZXIiXSwicmVzb3VyY2VzIjpbIio6JFVTRVJfSUQkOioiXX1dLCJpZ25vcmVSYXRlTGltaXRzIjpmYWxzZSwidG9rZW5JZCI6IjIwMjEwMjEzIiwiaW1wZXJzb25hdGVkIjpmYWxzZSwicmVhbFVzZXJJZCI6ImZmOTI5ZjE5MTBjMTVhNzMyZDZkMjNhMWEzZjA4ZjM1IiwiaWF0IjoxNzk0MTMyOTIzLCJleHAiOjE4MDE5MDg5MjN9.FvZgA3WR0NaprkeLPa7X_P68h64wc6-x_5XOXFJPGHFgNkLnyAdz6tTk8o4bnKkhAh3T0xD-RcR6yBCyV0mKe7Ld56y_F8W68UBU_V49FN9iMeKa7L6k7ItREOQ__UngcegwEfLZnNIamwOLK1dJhklZM_rzwPdQ-KU1GbI0ctfYR2h7KwQWEFodO2pktCsaZKmwHpNAIEHiQyUu1OniHMiHOfgTtzWEg8TN7ftpbmHDF0yd93XCFozpqkrvEZIyE1HmJE6OVcc2panBEBhX4nxVisO_jE-1AY6O8HGPMZFKJYl5ng2uPrPUtvejWsyBdMGHux6OfRi09rvDhkVrEoeG0TyFKqkjPTLxjwQfWL07vOcIxjlknIgRdfvenJ7Wo-dd6MbJhV3nARBEfhyxKWqqZPn2V6tcW-4ORF2laPdQPo_dzqQ1zqLqnvk_0oSsbDFWbeRJ1EusqVUr92jk7BTnt9prEMv5POEDfhHNLby2f_VYW1HL2cC6UZIP_HtyzUv3s7lq4HwjRmmqSevzqj1Kr4nYb5LZOfYYd5G0nRv61322V_o1AuWBv9wDAuxIUmkizheLg3-Pl-sPT3WQvFzGwP20vLYP4jBzJxUlCYXdDDTKqydVWlsrHcOiE20yB2sUJiIfR0N6CWmjfj2db_C2Hah4BqQZmoNIS-1_vB0", acc: META_DEF_ACC, region: "", only: [] };   // only: [] = show every broker pair, or e.g. ["EURUSD","XAUUSD","US30"] to show just those (matched by name prefix). region: vint-hill / london / new-york / singapore (see your MetaApi dashboard)
+  var CT_PRESET = { cid: "50435_wBJlP9uAisfDC1C3QSSTlnq5ggwNLuRvR212uhrEXVLix7ZdsU", sec: "X37Fw7zFPLR96weTQ4oOgSm9gO8UInTne2eUVOSdlcNJlidbxg", at: "Z7VAJAD-OcLL0p2GsFZrNcToUFHleVszf09B-8CD348", rt: "IX6Wng_50ba1UT9IbCSrIOqVxHIb-BMkksdzMUcTmEI", login: "" };   // «سيرفر 4» built in: Client ID, Client Secret, Access Token, Refresh Token, account number
   var META = { token: "", acc: META_DEF_ACC, region: "" }, META_NAMES = [], META_KEYS = {}, META_SPEC = {}, metaOk = false;
   try { var mm0 = JSON.parse(localStorage.getItem("gold-meta") || "null"); if (mm0) { META.token = mm0.token || ""; META.acc = mm0.acc || META.acc; META.region = mm0.region || ""; } } catch (e) {}
   if (META_PRESET.token) { META.token = META_PRESET.token; META.acc = META_PRESET.acc || META.acc; META.region = META.region || META_PRESET.region || ""; }
@@ -4462,6 +4496,8 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
   function pinSave() { try { localStorage.setItem("gold-sym-pin", JSON.stringify(SRV_PIN)); } catch (e) {} }
   function pinApply() {   // after SRC.id was set for the open pair
     SRC.pin = 0; SRC.pinN = null;
+    var p0 = SRV_PIN[SYMID];
+    if ((p0 && p0.s === "ct") || (SYM && SYM.ct)) { if (!ctCfgOk()) return false; SRC.id = "ct"; SRC.auto = 0; SRC.pin = 1; SRC.pinN = p0 && p0.s === "ct" ? p0.n : SYM.ct.n; return true; }   // picked under «سيرفر 4»
     var p = SRV_PIN[SYMID]; if (!p || !/^m[01]$/.test(p.s)) return false;
     var k = p.s === "m1" ? 1 : 0;
     if (!metaSlotOK(k) || !metaUseSlot(k)) return false;
@@ -4471,6 +4507,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
   function srvLabel() {
     if (!SYM) return "";
     if (SYM.cap || SYM.bnx || SRC.id === "bfut" || SRC.id === "binance" || SRC.id === "cap") return "كريبتو";
+    if (SRC.id === "ct") return "سيرفر 4";
     if (SRC.id === "meta") return META.slot ? "سيرفر 3" : "سيرفر 2";
     return SRC.id === "deriv" ? "سيرفر 1" : "";
   }
@@ -4556,6 +4593,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
   function symRead() { try { return (PANE && localStorage.getItem(symKeyLS())) || localStorage.getItem("gold-sym"); } catch (e) { return null; } }
   try { var smk = symRead(); if (smk && !SYMS[smk] && META_KEYS[smk]) SYMS[smk] = metaSymDef(META_KEYS[smk]); } catch (e) {}
   try { var msx0 = JSON.parse(localStorage.getItem("gold-ms-extra") || "{}") || {}; Object.keys(msx0).forEach(function (k) { if (!SYMS[k]) SYMS[k] = msx0[k]; }); } catch (e) {}
+  try { var ctx0 = JSON.parse(localStorage.getItem("gold-ct-extra") || "{}") || {}; Object.keys(ctx0).forEach(function (k) { if (!SYMS[k] && ctx0[k] && ctx0[k].ct) SYMS[k] = ctx0[k]; }); } catch (e) {}   // pairs picked under «سيرفر 4»
   // Deriv: pairs matched to Deriv's own list (oil, indices...), and extra assets picked from that list in the asset menu
   try { var dvm0 = JSON.parse(localStorage.getItem("gold-dv-map") || "{}") || {}; Object.keys(dvm0).forEach(function (k) { if (SYMS[k] && dvm0[k]) SYMS[k].dv = dvm0[k]; }); } catch (e) {}
   try { var dvx0 = JSON.parse(localStorage.getItem("gold-dv-extra") || "{}") || {}; Object.keys(dvx0).forEach(function (k) { if (!SYMS[k] && dvx0[k] && dvx0[k].dv) SYMS[k] = { n: dvx0[k].n, t: dvx0[k].t, dv: dvx0[k].dv, dec: dvx0[k].dec, pv: 1, wk: !!dvx0[k].wk, dvx: 1 }; }); } catch (e) {}
@@ -4571,7 +4609,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
       try { localStorage.setItem("gold-sym-p" + ai, key); } catch (e) {}
       if (ai === 0) try { localStorage.setItem("gold-sym", key); } catch (e) {}
       try { if (p.frame.srcdoc) { p.frame.srcdoc = ""; p.frame.srcdoc = SRC_HTML; } else p.frame.contentWindow.location.reload(); } catch (e) {}
-      try { var sd = document.getElementById("symd"); if (sd) sd.hidden = true; $("tv-symt").textContent = SYMS[key] && (SYMS[key].cap || SYMS[key].ms || /^M_/.test(key)) ? SYMS[key].t : key; } catch (e) {}
+      try { var sd = document.getElementById("symd"); if (sd) sd.hidden = true; $("tv-symt").textContent = SYMS[key] && (SYMS[key].cap || SYMS[key].ms || SYMS[key].ct || /^M_/.test(key)) ? SYMS[key].t : key; } catch (e) {}
       try { tvToast("الشارت " + (ai + 1) + " ← " + (SYMS[key] ? SYMS[key].t : key)); } catch (e) {}
       return;
     }
@@ -4589,7 +4627,8 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
       try { soloClear(); } catch (e) {}
       SYMID = key; SYM = SYMS[key]; DEC = SYM.dec; SYMBOL = SYM.sp || "";
       var sv = null; try { sv = JSON.parse(localStorage.getItem("gold-src") || "null"); } catch (e) {}
-      var main = sv && sv.pick && /^(deriv|bfut|meta)$/.test(sv.id) ? sv.id : "deriv";
+      var main = sv && sv.pick && /^(deriv|bfut|meta|ct)$/.test(sv.id) ? sv.id : "deriv";
+      if (main === "ct" && !ctCfgOk()) main = "deriv";
       SRC.auto = 0;
       if (main === "meta") { if (!metaUseSlot(sv.slot ? 1 : 0) || !(META.token && META.acc)) main = "deriv"; }
       SRC.id = SYM.cap ? "cap" : SYM.bnx ? "binance" : main;
@@ -4601,7 +4640,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
       try { var sdr = JSON.parse(store.getItem("gold-drawings") || "null"); dr.list = sdr && Array.isArray(sdr.list) ? sdr.list.filter(function (d) { return d && DR_DEF[d.tool] && Array.isArray(d.pts); }) : []; dr.sel = null; dr.hover = null; dr.hist = []; dr.redo = []; dr.multi = []; dr.list.forEach(function (d) { dr.nid = Math.max(dr.nid, (d.id || 0) + 1); }); dr.rev = (dr.rev || 0) + 1; } catch (e) { dr.list = []; }
       try { var vf = JSON.parse(store.getItem("gold-vpfr") || "[]"); if (Array.isArray(vf) && typeof vpFr !== "undefined") vpFr = vf.filter(function (r) { return r && r.t0 > 0 && r.t1 > r.t0; }); } catch (e) {}
       try { vpCache = {}; htf.at = 0; lastPrice = null; } catch (e) {}
-      try { var t1 = $("tv-symt"); if (t1) t1.textContent = SYM.cap || SYM.ms || /^M_/.test(SYMID) ? SYM.t : SYMID; $("tv-sym").title = SYM.n; var lg = $("lg-sym"); if (lg) lg.textContent = SYM.t; document.title = SYM.n + " · شارت مباشر"; } catch (e) {}
+      try { var t1 = $("tv-symt"); if (t1) t1.textContent = SYM.cap || SYM.ms || SYM.ct || /^M_/.test(SYMID) ? SYM.t : SYMID; $("tv-sym").title = SYM.n; var lg = $("lg-sym"); if (lg) lg.textContent = SYM.t; document.title = SYM.n + " · شارت مباشر"; } catch (e) {}
       try { document.querySelectorAll(".pnsym").forEach(function (x) { x.textContent = SYM.t; }); } catch (e) {}
       try { window.dispatchEvent(new CustomEvent("gold-sym", { detail: key })); } catch (e) {}
       loadTF(tf, "sym");
@@ -4826,13 +4865,14 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
   var SRC = { id: "bfut", token: "", env: "practice" }, oandaOk = false, futOk = false;
   try {
     var ss0 = JSON.parse(localStorage.getItem("gold-src") || "null");
-    if (ss0 && (ss0.id === "oanda" || ss0.id === "binance" || ss0.id === "bfut" || ss0.id === "meta" || ss0.id === "deriv")) { SRC.id = ss0.id; SRC.token = ss0.token || ""; SRC.env = ss0.env === "live" ? "live" : "practice"; }
+    if (ss0 && (ss0.id === "oanda" || ss0.id === "binance" || ss0.id === "bfut" || ss0.id === "meta" || ss0.id === "deriv" || ss0.id === "ct")) { SRC.id = ss0.id; SRC.token = ss0.token || ""; SRC.env = ss0.env === "live" ? "live" : "practice"; }
     else if (OANDA_PRESET.token) { SRC.id = "oanda"; SRC.token = OANDA_PRESET.token; SRC.env = OANDA_PRESET.env; }
     if (SRC.id === "oanda" && !SRC.token) SRC.id = "bfut";
     // after MetaApi failed, open straight on the fallback for 15 minutes instead of waiting for MetaApi to fail again on every page load
     if (!(ss0 && ss0.pick)) SRC.id = "deriv";   // Deriv is the default server; Binance / MetaApi only when picked in the source window   // the broker is the main source unless the user picked another one in «مصدر الأسعار»
     if (SRC.id === "meta" && ss0 && ss0.slot) { if (!metaUseSlot(1)) SRC.id = "deriv"; }
     if (SRC.id === "meta" && !META.token) SRC.id = "deriv";   // no MetaApi token: the free live source
+    if (SRC.id === "ct" && !ctCfgOk()) SRC.id = "deriv";   // server 4 not set up on this device
     if (!ss0) SRC.id = "deriv";   // first visit: the free live source, no waiting for a broker
     if (SRC.id === "oanda" || SRC.id === "binance") SRC.id = "deriv";   // PAXG / OANDA are no longer offered: the free live server instead
     if (SYM && SYM.bnx) SRC.id = "binance";   // crypto: always its own server (Binance), the saved main source stays as it is
@@ -4840,6 +4880,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
     try { if (!SYM.cap && !SYM.bnx) pinApply(); } catch (e) {}   // a pair picked under «سيرفر 2/3» opens there
   } catch (e) {}
   try { if (SCANW && window.parent && window.parent.__goldSrc) { var ps0 = window.parent.__goldSrc; SRC.id = ps0.id; SRC.token = ps0.token; SRC.env = ps0.env; if (ps0.meta && ps0.meta.slot) metaUseSlot(1); else if (ps0.meta) { META.token = ps0.meta.token; META.acc = ps0.meta.acc; META.region = ps0.meta.region || META.region; } } } catch (e) {}
+  try { if (SCANW && SYM && !SYM.cap && !SYM.bnx) { if (SCANW.srv === "d") { if (SYM.dv || SYM.dvx) { SRC.id = "deriv"; SRC.auto = 0; SRC.pin = 0; } } else if (SRV_PIN[SYMID] || SYM.ct) pinApply(); } } catch (e) {}   // the pair's own server (as kept in «قائمتي»)
   if (!SCANW) try { Object.defineProperty(window, "__goldSrc", { configurable: true, get: function () { return { id: SRC.id, token: SRC.token, env: SRC.env, meta: { token: META.token, acc: META.acc, region: META.region, slot: META.slot } }; } }); } catch (e) {}
   var OG = { "1m": ["M1", 1], "3m": ["M1", 3], "5m": ["M5", 1], "15m": ["M15", 1], "30m": ["M30", 1], "1h": ["H1", 1], "2h": ["H2", 1], "4h": ["H4", 1], "6h": ["H6", 1], "8h": ["H8", 1], "12h": ["H12", 1], "1d": ["D", 1], "3d": ["D", 3], "1w": ["W", 1], "1M": ["M", 1] };
   function oandaFetch(interval, endTime, limit, startTime) {
@@ -5297,7 +5338,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
         keys.forEach(function (k) {
           var al = SYMS[k].ma || [k], r = null;
           for (var a = 0; a < al.length && !r; a++) { var u = String(al[a]).toUpperCase(), best = null; for (var i = 0; i < names.length; i++) { var nu = names[i].toUpperCase(); if (nu === u) { r = names[i]; break; } if (!best && nu.indexOf(u) === 0) best = names[i]; } if (!r && best) r = best; }
-          if (/^M_/.test(k) || SYMS[k].ms || /^(TOTAL|BTCD|ETHD|USDTD|STABLED|OTHERSD)/.test(k)) return;   // broker-picked pairs / crypto-dominance indices: not expected here
+          if (/^M_/.test(k) || SYMS[k].ms || SYMS[k].ct || /^(TOTAL|BTCD|ETHD|USDTD|STABLED|OTHERSD)/.test(k)) return;   // broker-picked pairs / crypto-dominance indices: not expected here
           if (!r) miss.push(k); else if (r !== k) map.push(k + "→" + r);
         });
         add("2 symbols: " + names.length + " · pairs matched " + (keys.length - miss.length) + "/" + keys.length);
@@ -5341,11 +5382,347 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
   function needOanda(why) {
     try { tvToast(why, "bad"); } catch (e) {}
   }
+  /*CT4-START*/
+  /* ---------- «سيرفر 4»: the user's own cTrader Open API application (JSON over WebSocket) ----------
+     Read-only (scope «accounts»): symbols, candles, live prices. Nothing in this file holds a credential: the Client ID / Secret and the
+     tokens the user types in «مصدر الأسعار» are kept in this browser only (localStorage «gold-ct»). One connection per tab: the chart
+     panes and the hidden scanner copies use the top window's connection (one rate limiter: history ≤ 5 requests / second).
+     Strict server: it never switches to another server by itself, its candles are stored under their own key (server + account +
+     the broker's exact symbol), and no other server's or file's history is ever added to its series. */
+  var CT_P = { "1m": 1, "3m": 3, "5m": 5, "15m": 7, "30m": 8, "1h": 9, "4h": 10, "12h": 11, "1d": 12, "1w": 13, "1M": 14 };
+  var CT_PSEC = { 1: 60, 2: 120, 3: 180, 4: 240, 5: 300, 6: 600, 7: 900, 8: 1800, 9: 3600, 10: 14400, 11: 43200, 12: 86400, 13: 604800, 14: 2592000 };
+  var CT_AGG = { "2h": ["1h", 2], "6h": ["1h", 6], "8h": ["4h", 2], "3d": ["1d", 3] };   // frames the server doesn't have: built from a smaller one
+  var CT_ALIAS = { XAUUSD: ["XAUUSD", "GOLD"], XAGUSD: ["XAGUSD", "SILVER"], USOIL: ["USOIL", "WTI", "XTIUSD", "SPOTCRUDE", "USCRUDE"], UKOIL: ["UKOIL", "BRENT", "XBRUSD", "SPOTBRENT"], NAS100: ["NAS100", "USTEC", "US100", "USTECH"], US30: ["US30", "DJ30", "WS30", "DOW30"], US500: ["US500", "SPX500", "SP500"], GER40: ["GER40", "DE40", "DAX40"], BTCUSD: ["BTCUSD"], ETHUSD: ["ETHUSD"] };   // the same instrument under another exact name (never Brent for WTI, never a mini / micro / future)
+  function ctPresetOk() { return !!(typeof CT_PRESET === "object" && CT_PRESET && CT_PRESET.cid && CT_PRESET.sec && CT_PRESET.at); }
+  function ctCfgRead() {   // the user's own app if they typed one, else the one built into the project (its refreshed tokens kept per device until the file gets new ones)
+    var c = null; try { c = JSON.parse(localStorage.getItem("gold-ct") || "null"); } catch (e) {}
+    if (!ctPresetOk()) return c && typeof c === "object" && c.cid && c.src !== "preset" ? c : null;
+    if (c && typeof c === "object" && c.src === "preset" && c.pv === CT_PRESET.at) return c;   // built in: the project's app always (a device's own older entry is not used)
+    return { src: "preset", pv: CT_PRESET.at, cid: CT_PRESET.cid, sec: CT_PRESET.sec, at: CT_PRESET.at, rt: CT_PRESET.rt || "", login: String(CT_PRESET.login || "") };
+  }
+  function ctCfgOk() { var c = ctCfgRead(); return !!(c && c.cid && c.sec && c.at); }
+  function ctNorm(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  function ctHub() {   // the connection of this tab (created on first use, in the top window)
+    if (ctHub.h) return ctHub.h;
+    try { if (window.top !== window && window.top.__ctHubGet) return (ctHub.h = window.top.__ctHubGet()); } catch (e) {}
+    var H = { st: "idle", err: null, acct: null, live: null, login: null, ws: null, pend: {}, seq: 0, subs: {}, readyP: null, hb: 0, back: 1000, rt: 0, q: [], qBusy: false, qLast: 0, syms: null, symsP: null, info: {}, infoP: {}, gen: 0 };
+    function cfg() { return ctCfgRead() || {}; }
+    function save(c) { try { localStorage.setItem("gold-ct", JSON.stringify(c)); } catch (e) {} }
+    function host(live) { return live === false ? "wss://demo.ctraderapi.com:5036" : "wss://live.ctraderapi.com:5036"; }
+    function fail(code, desc) { var e = new Error(code + (desc ? ": " + desc : "")); e.ct = code; return e; }
+    function drop(why, keepP) {
+      var w = H.ws; H.ws = null; if (!keepP) H.readyP = null; clearInterval(H.hb);
+      if (w) { w.onopen = w.onmessage = w.onclose = w.onerror = null; try { w.close(); } catch (e) {} }
+      Object.keys(H.pend).forEach(function (k) { var p = H.pend[k]; delete H.pend[k]; clearTimeout(p.t); p.no(fail(why || "CT_CLOSED")); });
+    }
+    function open(live) {
+      return new Promise(function (ok, no) {
+        var w; try { w = new WebSocket(host(live)); } catch (e) { no(fail("CT_NET", String(e && e.message || e))); return; }
+        H.ws = w; var t = setTimeout(function () { no(fail("CT_NET", "timeout")); try { w.close(); } catch (e) {} }, 15000);
+        w.onopen = function () { clearTimeout(t); clearInterval(H.hb); H.hb = setInterval(function () { try { if (H.ws === w && w.readyState === 1) w.send(JSON.stringify({ payloadType: 51, payload: {} })); } catch (e) {} }, 10000); ok(w); };
+        w.onerror = function () {};
+        w.onclose = function () { clearTimeout(t); if (H.ws !== w) return; var had = H.st === "ready"; drop("CT_CLOSED"); H.st = "down"; no(fail("CT_NET", "closed")); if (had || Object.keys(H.subs).length) again(); };
+        w.onmessage = function (ev) {
+          var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+          var pt = +m.payloadType, pl = m.payload || {}, id = m.clientMsgId;
+          if (id && H.pend[id]) { var p = H.pend[id]; delete H.pend[id]; clearTimeout(p.t); if (pt === 2142 || pt === 50) { var er = fail(pl.errorCode || "CT_ERR", pl.description || ""); er.retryAfter = +pl.retryAfter || 0; p.no(er); } else p.ok(pl); return; }
+          if (pt === 2131) { var s = H.subs[pl.symbolId]; if (s) s.cbs.slice().forEach(function (cb) { try { cb(pl); } catch (e) { s.cbs.splice(s.cbs.indexOf(cb), 1); } }); return; }
+          if (pt === 2147 || pt === 2164 || pt === 2148) { drop("CT_RELOGIN"); H.st = "down"; again(); }
+        };
+      });
+    }
+    function send(pt, pl, ms) {   // one request, answered by the message carrying the same clientMsgId
+      var w = H.ws; if (!w || w.readyState !== 1) return Promise.reject(fail("CT_CLOSED"));
+      return new Promise(function (ok, no) {
+        var id = "c" + (++H.seq); H.pend[id] = { ok: ok, no: no, t: setTimeout(function () { if (H.pend[id]) { delete H.pend[id]; no(fail("CT_TIMEOUT")); } }, ms || 20000) };
+        try { w.send(JSON.stringify({ clientMsgId: id, payloadType: pt, payload: pl || {} })); } catch (e) { delete H.pend[id]; no(fail("CT_CLOSED")); }
+      });
+    }
+    function tokenErr(e) { return /TOKEN|AUTH_FAILURE|NOT_AUTHORIZED|UNAUTHORIZED/i.test(String(e && e.ct || "")) && !/CLIENT_AUTH/i.test(String(e && e.ct || "")); }
+    function refresh() {
+      var c = cfg(); if (!c.rt) return Promise.reject(fail("CT_TOKEN_EXPIRED"));
+      return send(2173, { refreshToken: c.rt }).then(function (r) {
+        if (!r.accessToken) throw fail("CT_TOKEN_EXPIRED");
+        c = cfg(); c.at = r.accessToken; if (r.refreshToken) c.rt = r.refreshToken; c.exp = Date.now() + (+r.expiresIn || 0) * 1000; save(c); return c;
+      });
+    }
+    function ready() {
+      if (H.readyP) return H.readyP;
+      var c = cfg(); if (!(c.cid && c.sec && c.at)) return Promise.reject(fail("CT_NOCFG"));
+      var g = ++H.gen; H.st = "connecting"; H.err = null;
+      var live = c.acct ? c.live !== false : true;
+      function auth(w) { return send(2100, { clientId: c.cid, clientSecret: c.sec }); }
+      var P = open(live).then(auth).then(function () {
+        if (c.acct && (c.login == null || c.loginSet === String(c.login || ""))) return null;
+        return send(2149, { accessToken: c.at }).catch(function (e) { if (!tokenErr(e)) throw e; return refresh().then(function (c2) { c = c2; return send(2149, { accessToken: c.at }); }); }).then(function (r) {
+          var L = r.ctidTraderAccount || [], want = String(c.login || "").trim(), a = null;
+          if (!L.length) throw fail("CT_NOACC");
+          a = want ? L.filter(function (x) { return String(x.traderLogin) === want; })[0] : L.filter(function (x) { return x.isLive; })[0] || L[0];
+          if (!a) { var e = fail("CT_NOACC", want); e.accs = L.map(function (x) { return (x.isLive ? "Live " : "Demo ") + x.traderLogin; }); throw e; }
+          c = cfg(); c.acct = String(a.ctidTraderAccountId); c.live = !!a.isLive; c.loginN = a.traderLogin; c.loginSet = want; save(c);
+          if (!!a.isLive !== live) { drop("CT_HOST", true); live = !!a.isLive; return open(live).then(auth); }   // a demo account answers on the demo host only
+          return null;
+        });
+      }).then(function () {
+        c = cfg();
+        return send(2102, { ctidTraderAccountId: +c.acct, accessToken: c.at }).catch(function (e) {
+          if (!tokenErr(e)) throw e;
+          return refresh().then(function (c2) { return send(2102, { ctidTraderAccountId: +c2.acct, accessToken: c2.at }); });
+        });
+      }).then(function () {
+        if (g !== H.gen) throw fail("CT_STALE");
+        c = cfg(); var re = H.was; H.st = "ready"; H.was = 1; H.back = 1000; H.acct = c.acct; H.live = c.live !== false; H.login = c.loginN || c.login || null;
+        if (re) Object.keys(H.subs).forEach(function (sid) { resub(+sid); });   // after a reconnect: the same subscriptions again
+        return { acct: H.acct, live: H.live, login: H.login };
+      });
+      H.readyP = P;
+      P.catch(function (e) { if (H.readyP === P) { H.readyP = null; H.st = "error"; H.err = e; drop("CT_FAIL"); } });
+      return P;
+    }
+    function again() {   // reconnect after a drop, only while something still listens
+      clearTimeout(H.rt); if (!Object.keys(H.subs).length) return;
+      H.rt = setTimeout(function () { ready().catch(function () { H.back = Math.min(30000, H.back * 2); again(); }); }, H.back);
+    }
+    function pump() {   // history queue: at most 4 requests a second (limit 5)
+      if (H.qBusy || !H.q.length) return;
+      var wait = Math.max(0, H.qLast + 250 - Date.now());
+      H.qBusy = true;
+      setTimeout(function () {
+        var j = H.q.shift(); H.qLast = Date.now();
+        ready().then(function () { return send(j.pt, j.pl, 30000); }).then(j.ok, function (e) {
+          if (/FREQUENCY|RATE|TOO_MANY/i.test(String(e.ct)) && (j.n = (j.n || 0) + 1) <= 4) { H.qLast = Date.now() + Math.max(1000, e.retryAfter || 0); H.q.unshift(j); return; }
+          j.no(e);
+        }).then(function () { H.qBusy = false; pump(); });
+      }, wait);
+    }
+    function hist(pt, pl) { return new Promise(function (ok, no) { H.q.push({ pt: pt, pl: pl, ok: ok, no: no }); pump(); }); }
+    function call(pt, pl) { return ready().then(function () { return send(pt, pl); }); }
+    function resub(sid) {
+      var s = H.subs[sid]; if (!s) return;
+      send(2127, { ctidTraderAccountId: +H.acct, symbolId: [sid] }).catch(function () {}).then(function () {
+        Object.keys(s.per).forEach(function (p) { if (s.per[p] > 0) send(2135, { ctidTraderAccountId: +H.acct, symbolId: sid, period: +p }).catch(function () {}); });
+      });
+    }
+    H.cfgOk = ctCfgOk;
+    H.ready = ready;
+    H.reset = function () { H.gen++; clearTimeout(H.rt); drop("CT_RESET"); H.st = "idle"; H.syms = null; H.symsP = null; H.info = {}; H.infoP = {}; };
+    H.status = function () { return { st: H.st, err: H.err ? String(H.err.ct || H.err.message) : null, live: H.live, login: H.login, n: H.syms ? H.syms.list.length : 0 }; };
+    H.symbols = function (force) {   // [{id, name, cat, desc}] of the connected account; kept a day on this device
+      var c = cfg(), key = "gold-ct-syms:" + (c.acct || "");
+      if (!force && H.syms && H.syms.acct === c.acct) return Promise.resolve(H.syms.list);
+      if (!force && c.acct) { try { var sv = JSON.parse(localStorage.getItem(key) || "null"); if (sv && sv.list && sv.list.length && Date.now() - sv.t < 86400000) { H.syms = { acct: c.acct, list: sv.list }; return Promise.resolve(sv.list); } } catch (e) {} }
+      if (H.symsP && !force) return H.symsP;
+      var P = ready().then(function () {
+        return Promise.all([send(2114, { ctidTraderAccountId: +H.acct }, 30000), send(2160, { ctidTraderAccountId: +H.acct }, 30000).catch(function () { return {}; })]);
+      }).then(function (r) {
+        var cats = {}; (r[1].symbolCategory || []).forEach(function (x) { cats[x.id] = x.name; });
+        var list = (r[0].symbol || []).filter(function (s) { return s.enabled !== false && s.symbolName; }).map(function (s) { return { id: +s.symbolId, name: String(s.symbolName), cat: cats[s.symbolCategoryId] || "", desc: String(s.description || "").slice(0, 50) }; });
+        if (!list.length) throw fail("CT_NOSYMS");
+        H.syms = { acct: H.acct, list: list }; try { localStorage.setItem("gold-ct-syms:" + H.acct, JSON.stringify({ t: Date.now(), list: list })); } catch (e) {}
+        return list;
+      });
+      H.symsP = P; P.then(function () { H.symsP = null; }, function () { H.symsP = null; });
+      return P;
+    };
+    H.cached = function () { var c = cfg(); if (H.syms && H.syms.acct === c.acct) return H.syms.list; try { var sv = JSON.parse(localStorage.getItem("gold-ct-syms:" + (c.acct || "")) || "null"); if (sv && sv.list) { H.syms = { acct: c.acct, list: sv.list }; return sv.list; } } catch (e) {} return null; };
+    H.spec = function (id) {   // digits of one symbol (prices come as integers × 100000)
+      var c = cfg(), k = (c.acct || "") + ":" + id;
+      if (H.info[k]) return Promise.resolve(H.info[k]);
+      try { var sv = JSON.parse(localStorage.getItem("gold-ct-spec") || "{}") || {}; if (sv[k]) return Promise.resolve(H.info[k] = sv[k]); } catch (e) {}
+      if (H.infoP[k]) return H.infoP[k];
+      return (H.infoP[k] = call(2116, { ctidTraderAccountId: +(cfg().acct), symbolId: [id] }).then(function (r) {
+        var s = (r.symbol || [])[0] || {}, o = { digits: isFinite(+s.digits) ? +s.digits : 5, pip: isFinite(+s.pipPosition) ? +s.pipPosition : null, lot: +s.lotSize || null, minV: +s.minVolume || null, stepV: +s.stepVolume || null };
+        H.info[k] = o; try { var sv2 = JSON.parse(localStorage.getItem("gold-ct-spec") || "{}") || {}; sv2[k] = o; localStorage.setItem("gold-ct-spec", JSON.stringify(sv2)); } catch (e) {}
+        return o;
+      }).then(function (o) { delete H.infoP[k]; return o; }, function (e) { delete H.infoP[k]; throw e; }));
+    };
+    H.bars = function (pl) { return ready().then(function () { pl.ctidTraderAccountId = +H.acct; return hist(2137, pl); }); };
+    H.sub = function (sid, period, cb) {   // live prices (+ the running candle of one frame) of a symbol; returns the way out
+      var s = H.subs[sid] || (H.subs[sid] = { cbs: [], per: {} }), first = !s.cbs.length;
+      s.cbs.push(cb); s.per[period] = (s.per[period] || 0) + 1;
+      ready().then(function () {
+        if (first) return send(2127, { ctidTraderAccountId: +H.acct, symbolId: [sid] }).catch(function () {}).then(function () { return send(2135, { ctidTraderAccountId: +H.acct, symbolId: sid, period: period }); });
+        if (s.per[period] === 1) return send(2135, { ctidTraderAccountId: +H.acct, symbolId: sid, period: period });
+      }).catch(function () { again(); });
+      return function () {
+        var i = s.cbs.indexOf(cb); if (i >= 0) s.cbs.splice(i, 1);
+        if (--s.per[period] <= 0) { delete s.per[period]; if (H.st === "ready") send(2136, { ctidTraderAccountId: +H.acct, symbolId: sid, period: period }).catch(function () {}); }
+        if (!s.cbs.length) { delete H.subs[sid]; if (H.st === "ready") send(2129, { ctidTraderAccountId: +H.acct, symbolId: [sid] }).catch(function () {}); }
+      };
+    };
+    ctHub.h = H;
+    return H;
+  }
+  try { if (window.top === window || !SCANW) window.__ctHubGet = ctHub; } catch (e) {}
+  // which broker symbol the pair on screen is (exact names only; nothing found = an honest error, never a near match)
+  function ctPinOf(k) { var p = SRV_PIN[k || SYMID]; return p && p.s === "ct" ? p : null; }
+  function ctNameNow() { var p = ctPinOf(); return SYM && SYM.ct ? SYM.ct.n : p ? p.n : SYMID; }
+  function ctSymFor() {
+    var H = ctHub();
+    return H.symbols().then(function (list) {
+      var byN = {}; list.forEach(function (s) { byN[ctNorm(s.name)] = byN[ctNorm(s.name)] || s; });
+      var p = ctPinOf(), want = SYM && SYM.ct ? [SYM.ct.n] : p ? [p.n] : (CT_ALIAS[SYMID] || [SYMID]), hit = null;
+      for (var i = 0; i < want.length && !hit; i++) hit = byN[ctNorm(want[i])] || null;
+      if (!hit) { var e = new Error("CT_NOSYM"); e.ct = "CT_NOSYM"; throw e; }
+      return H.spec(hit.id).catch(function () { return { digits: 5 }; }).then(function (sp) { return { id: hit.id, name: hit.name, digits: sp.digits }; });
+    });
+  }
+  function ctPx(v, d) { var x = v / 100000; return d >= 0 && d <= 10 ? +x.toFixed(d) : x; }
+  function ctBar(tb, d) { var lo = +tb.low || 0; return { time: (+tb.utcTimestampInMinutes || 0) * 60, open: ctPx(lo + (+tb.deltaOpen || 0), d), high: ctPx(lo + (+tb.deltaHigh || 0), d), low: ctPx(lo, d), close: ctPx(lo + (+tb.deltaClose || 0), d), volume: +tb.volume || 0, bv: NaN }; }
+  function ctRaw(interval, endTime, limit, startTime) {
+    var ag = CT_AGG[interval];
+    if (ag) {   // 2h / 6h / 8h / 3D: the server has no such frame
+      var sec = TFSEC[interval];
+      return ctRaw(ag[0], endTime, Math.min(5000, (limit || 1000) * ag[1] + ag[1]), startTime).then(function (r) { var o = tfAgg(r, sec); return limit ? o.slice(-limit) : o; });
+    }
+    var p = CT_P[interval]; if (!p) return Promise.reject(new Error("CT_TF"));
+    var s = CT_PSEC[p], need = Math.max(1, Math.min(5000, limit || 1000)), H = ctHub();
+    return ctSymFor().then(function (sym) {
+      var out = [], to = endTime ? +endTime : Date.now() + 60000, win = Math.min(need * s * 1000 * 1.6 + 3 * 86400000, p <= 4 ? 7 * 86400000 : p <= 8 ? 35 * 86400000 : p <= 11 ? 365 * 86400000 : 20 * 365 * 86400000), empty = 0, cuts = 0, loops = 0;
+      if (startTime) {   // a forward page (a gap after the last candle)
+        return H.bars({ symbolId: sym.id, period: p, fromTimestamp: +startTime, toTimestamp: endTime ? +endTime : Date.now() + 60000 }).then(function (r) {
+          return (r.trendbar || []).map(function (tb) { return ctBar(tb, sym.digits); }).sort(function (a, b) { return a.time - b.time; }).slice(0, need);
+        });
+      }
+      function page() {
+        if (loops++ > 12) return out;
+        var from = Math.max(0, to - win);
+        return H.bars({ symbolId: sym.id, period: p, fromTimestamp: Math.floor(from), toTimestamp: Math.floor(to), count: need - out.length }).then(function (r) {
+          var rows = (r.trendbar || []).map(function (tb) { return ctBar(tb, sym.digits); }).sort(function (a, b) { return a.time - b.time; });
+          var first = out.length ? out[0].time : Infinity; rows = rows.filter(function (x) { return x.time < first && x.close > 0; });
+          if (!rows.length) { if (++empty >= 3 || from <= 0) return out; to = from; return page(); }
+          empty = 0; out = rows.concat(out);
+          if (out.length >= need) return out.slice(-need);
+          to = out[0].time * 1000 - 1; return page();
+        }, function (e) {
+          if (/BOUNDAR|INCORRECT|INVALID_REQUEST|TIME/i.test(String(e.ct)) && cuts++ < 5) { win = Math.max(s * 1000 * 10, win / 2); return page(); }   // the window is longer than the server allows for this frame
+          if (out.length) return out;
+          throw e;
+        });
+      }
+      return page();
+    });
+  }
+  // live: the running candle and the price, pushed by the server (no polling)
+  var CTL = null;
+  function ctStopLive() { if (!CTL) return; try { CTL.unsub && CTL.unsub(); } catch (e) {} clearInterval(CTL.iv); clearTimeout(CTL.wt); CTL = null; }
+  function startCtLive(myGen) {
+    if (SCANW) return;
+    ctStopLive();
+    var L = CTL = { unsub: null, iv: 0, wt: 0, at: Date.now() }, sym0 = SYMID, tf0 = tf;
+    function alive() { return CTL === L && myGen === gen && rp.state !== "on" && SRC.id === "ct" && SYMID === sym0 && tf === tf0; }
+    var base = CUSTOM_TF[tf] ? CUSTOM_TF[tf].b : tf, bp = CT_P[base] || (CT_AGG[base] ? CT_P[CT_AGG[base][0]] : CT_P[tf]) || 9, sec = TFSEC[tf] || (tf === "1M" ? 0 : CT_PSEC[bp]);
+    function ticker() {
+      fetchRaw("1d", null, 2).then(function (d) {
+        if (!alive() || !d.length) return;
+        var t = d[d.length - 1], pv = d.length > 1 ? d[d.length - 2].close : t.open;
+        applyTicker({ p: t.close - pv, P: pv ? (t.close - pv) / pv * 100 : 0, h: t.high, l: t.low, o: t.open });
+      }).catch(function () {});
+    }
+    function sync() { fetchKlines(tf, null, 3).then(function (rows) { if (alive()) { rows.forEach(applyBar); feedAt = Date.now(); } }).catch(function () {}); }
+    ctSymFor().then(function (s) {
+      if (!alive()) return;
+      setStatus("live", "مباشر");
+      L.unsub = ctHub().sub(s.id, bp, function (ev) {
+        if (!alive()) return;
+        L.at = feedAt = Date.now();
+        var last = bars[bars.length - 1], tbs = (ev.trendbar || []).filter(function (x) { return x.period == null || +x.period === bp || String(x.period) === ("M1 M2 M3 M4 M5 M10 M15 M30 H1 H4 H12 D1 W1 MN1".split(" ")[bp - 1]); });
+        tbs.forEach(function (tb) {
+          var b = ctBar(tb, s.digits); if (!(b.close > 0)) return;
+          var bt = sec && sec <= 86400 ? Math.floor(b.time / sec) * sec : b.time; last = bars[bars.length - 1];
+          if (last && bt < last.time) return;
+          if (last && last.time === bt && (bt !== b.time || CUSTOM_TF[tf] || CT_AGG[tf])) b = { time: bt, open: last.open, high: Math.max(last.high, b.high), low: Math.min(last.low, b.low), close: b.close, volume: last.volume, bv: NaN };
+          else b.time = bt;
+          applyBar(b);
+        });
+        if (ev.bid != null) {
+          var px = ctPx(+ev.bid, s.digits); if (!(px > 0)) return;
+          last = bars[bars.length - 1];
+          if (last && (!sec || Date.now() / 1000 < last.time + sec)) applyBar({ time: last.time, open: last.open, high: Math.max(last.high, px), low: Math.min(last.low, px), close: px, volume: last.volume, bv: NaN });
+          setPrice(px);
+        }
+        setStatus("live", "مباشر");
+      });
+      sync(); ticker();
+      L.iv = setInterval(function () {
+        if (!alive()) { ctStopLive(); return; }
+        if (document.hidden && !hasArmedAlerts()) return;
+        sync(); if ((L.n = (L.n || 0) + 1) % 2 === 0) ticker();
+        var st = ctHub().status().st;
+        if (st !== "ready") setStatus("off", "انقطع الاتصال، تتم إعادة المحاولة");
+        else if (Date.now() - L.at > 90000 && !mktClosed()) setStatus("live", "مباشر (مفيش حركة سعر من دقيقة ونص)");
+      }, 30000);
+    }).catch(function (e) {
+      if (!alive()) return;
+      setStatus("off", e && e.ct === "CT_NOSYM" ? "الأصل ده مش موجود على السيرفر ده" : "انقطع الاتصال، تتم إعادة المحاولة");
+      L.wt = setTimeout(function () { if (alive()) startCtLive(myGen); }, 15000);
+    });
+  }
+  function ctMsg(e) {
+    var c = String(e && (e.ct || e.message) || e);
+    if (/CT_NOCFG/.test(c)) return "اكتب Client ID و Client Secret و Access Token الأول";
+    if (/CLIENT_AUTH|CH_CLIENT/.test(c)) return "Client ID أو Client Secret غلط (انسخهم تاني من صفحة Credentials)";
+    if (/TOKEN|NOT_AUTHORIZED|UNAUTHORIZED/.test(c)) return "الـ Access Token منتهي أو مرفوض: هات توكن جديد (Sandbox ← Get Token) والـ Refresh Token معاه";
+    if (/CT_NOACC/.test(c)) return "رقم الحساب ده مش من الحسابات اللي سمحت بيها" + (e && e.accs ? " (المتاح: " + e.accs.join("، ") + ")" : "");
+    if (/CT_NOSYMS/.test(c)) return "الحساب اتصل بس ما رجعش أي رموز";
+    if (/CT_NOSYM/.test(c)) return "الأصل ده مش موجود على سيرفر 4 — اختاره من تبويب «سيرفر 4» في قائمة الأصول";
+    if (/CT_NET|CT_CLOSED|CT_TIMEOUT/.test(c)) return "تعذر الوصول لسيرفر 4. افتح الملف في Chrome مش جوه معاينة، وجرّب شبكة تانية";
+    return "تعذر الاتصال بسيرفر 4 (" + c.slice(0, 80) + ")";
+  }
+  // the «سيرفر 4» tab of the asset menu: the account's whole list, grouped by the broker's own categories
+  var CT_G = [[/forex|fx|currenc/i, "💱 العملات"], [/metal|gold|silver/i, "🥇 المعادن"], [/energ|oil|gas|commod|soft|agri/i, "🛢 الطاقة والسلع"], [/indic|index/i, "📊 المؤشرات"], [/crypto/i, "🪙 الكريبتو"], [/etf/i, "🧺 صناديق ETF"], [/share|stock|equit/i, "📈 أسهم"], [/bond|treasur/i, "📜 سندات"]];
+  function ctCatLbl(cat) { for (var i = 0; i < CT_G.length; i++) if (CT_G[i][0].test(cat)) return CT_G[i][1] + (CT_G[i][1] === "📈 أسهم" && cat ? " · " + cat : ""); return cat || "أخرى"; }
+  function ctPaneRender(d, q) {
+    var sec = d.querySelector("#ctpane"); if (!sec) return;
+    var H = ctHub(), L = H.cached();
+    if (q != null) sec.__q = String(q).trim().toUpperCase().replace(/[\/ ]/g, ""); q = sec.__q || "";
+    if (!ctCfgOk()) { sec.innerHTML = "<div class='hint' style='margin-top:12px'>سيرفر 4 لسه مش متوصل: افتح «مصدر الأسعار» واختار «سيرفر 4».</div>"; return; }
+    if (!L) {
+      if (sec.__err) { sec.innerHTML = "<div class='hint' style='margin-top:12px'>تعذر تحميل رموز سيرفر 4: " + mesc(sec.__err) + "</div><button type='button' class='srvmore' data-ctref='1'>حاول تاني</button>"; return; }
+      sec.innerHTML = "<div class='hint' style='margin-top:12px'>جاري تحميل رموز سيرفر 4…</div>";
+      if (!sec.__busy) { sec.__busy = 1; H.symbols().then(function () { sec.__busy = 0; sec.__err = null; if (!d.hidden) ctPaneRender(d); }, function (e) { sec.__busy = 0; sec.__err = ctMsg(e); if (!d.hidden) ctPaneRender(d); }); }
+      return;
+    }
+    var QA = { GOLD: "XAU", "ذهب": "XAU", "الذهب": "XAU", SILVER: "XAG", "فضة": "XAG", OIL: "CRUDE", NASDAQ: "NAS", DOW: "US30", BITCOIN: "BTC" }; if (QA[q]) q = QA[q];
+    var tab = sec.__tab || "all", exp = sec.__exp || (sec.__exp = {}), G = {}, order = [], p = ctPinOf(), cur = SYM && SYM.ct ? SYM.ct.n : p ? p.n : "";
+    L.forEach(function (s) { var g = ctCatLbl(s.cat); if (!G[g]) { G[g] = []; order.push(g); } G[g].push(s); });
+    order.sort(function (a, b) { var ia = CT_G.map(function (x) { return x[1]; }).indexOf(a.split(" · ")[0]), ib = CT_G.map(function (x) { return x[1]; }).indexOf(b.split(" · ")[0]); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || (a < b ? -1 : 1); });
+    var o = "<div class='symtabs'>" + [["all", "الكل"]].concat(order.map(function (g) { return [g, g]; })).map(function (g) { return "<button type='button' data-cttab='" + mesc(g[0]) + "' aria-pressed='" + (g[0] === tab && !q) + "'>" + mesc(g[1]) + (g[0] === "all" ? "" : " <small style='opacity:.6'>" + G[g[0]].length + "</small>") + "</button>"; }).join("") + "<button type='button' data-ctref='1' title='تحديث قائمة الرموز من السيرفر'>🔄</button></div>", shown = 0;
+    order.forEach(function (g) {
+      if (!q && tab !== "all" && g !== tab) return;
+      var items = G[g].slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+      if (q) items = items.filter(function (s) { return ctNorm(s.name).indexOf(q) >= 0 || ctNorm(s.desc).indexOf(q) >= 0; });
+      if (!items.length) return;
+      var lim = q ? Math.max(0, 300 - shown) : (exp[g] || (tab === "all" ? 30 : 200)), part = items.slice(0, lim); shown += part.length; if (!part.length) return;
+      o += "<div class='hint symgh'>" + mesc(g) + " <span style='opacity:.6'>" + items.length + "</span></div><div class='symgrid'>";
+      part.forEach(function (s) { o += "<button type='button' data-cts='" + s.id + "' aria-pressed='" + (s.name === cur) + "'><b dir='ltr'>" + mesc(s.name) + "</b><small>" + mesc(s.desc || s.cat || "") + "</small></button>"; });
+      o += "</div>";
+      if (!q && items.length > part.length) o += "<button type='button' class='srvmore' data-ctmore='" + mesc(g) + "'>اعرض " + (items.length - part.length > 300 ? "300 كمان" : "الباقي (" + (items.length - part.length) + ")") + "</button>";
+    });
+    if (q && !shown) o += "<div class='hint' style='padding:18px;text-align:center'>مفيش رمز بالاسم ده على سيرفر 4</div>";
+    sec.innerHTML = o;
+  }
+  function ctPick(id, noGo) {
+    var H = ctHub(), L = H.cached() || [], s = L.filter(function (x) { return x.id === +id; })[0]; if (!s) return;
+    var n = ctNorm(s.name), key = SYMS[n] && !SYMS[n].shr && !SYMS[n].ms && !SYMS[n].ct && !SYMS[n].bnx && !SYMS[n].cap ? n : "C_" + n;
+    H.spec(s.id).catch(function () { return { digits: 5 }; }).then(function (sp) {
+      if (key !== n) {
+        SYMS[key] = { n: s.name + " · " + ctCatLbl(s.cat).replace(/^\S+\s/, ""), t: s.name, dec: Math.max(0, Math.min(8, sp.digits)), pv: 1, wk: !/crypto/i.test(s.cat), ct: { id: s.id, n: s.name } };
+        try { var ex = JSON.parse(localStorage.getItem("gold-ct-extra") || "{}") || {}; ex[key] = SYMS[key]; localStorage.setItem("gold-ct-extra", JSON.stringify(ex)); } catch (e) {}
+      }
+      SRV_PIN[key] = { s: "ct", n: s.name, id: s.id }; pinSave();
+      if (noGo) { noGo(key); return; }
+      var curS = multiOn() && paneS && paneS.sym ? paneS.sym : SYMID;
+      symGo(key, key === curS);
+    });
+  }
+  /*CT4-END*/
   function fetchRaw(interval, endTime, limit, startTime) {
     if (CUSTOM_TF[interval]) return customRaw(interval, endTime, limit, startTime);
     if (SYM.cap) { SRC.id = "cap"; return capRaw(interval, endTime, limit, startTime); }
     if (SRC.id === "cap") { var sv0 = null; try { sv0 = (JSON.parse(localStorage.getItem("gold-src") || "null") || {}).id; } catch (e) {} SRC.id = sv0 === "meta" && META.token ? "meta" : sv0 === "bfut" ? "bfut" : "deriv"; }
     if (SRC.id === "meta" && !SRC.auto && !SRC.pin && META_NAMES.length && !(SYM.ms ? META_NAMES.indexOf(SYM.ms) >= 0 : SYM.shr ? metaShareName() : metaFind((SYM.ma || []).concat(META_SYN[SYMID] || [], [SYMID])))) { if (metaSlotFor() >= 0) SRC.auto = 1; }   // the main account hasn't got it: the other one, silently
+    if (SRC.id === "ct") return ctRaw(interval, endTime, limit, startTime);   // server 4: strict, never falls back
     if (SRC.id === "meta") return metaRaw(interval, endTime, limit, startTime);
     if (SRC.id === "deriv" && !SYM.dv && !SYM.dvx && metaSlotFor() >= 0) { SRC.id = "meta"; SRC.auto = 1; }   // not on server 1 at all (shares, broker-only pairs): straight to the account that has it
     if (SRC.id === "meta") return metaRaw(interval, endTime, limit, startTime);
@@ -5488,6 +5865,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
       var rawN = older.rawLen || 0, fromEmb = false;
       older = older.filter(function (x) { return x.time < first; });
       if (!older.length) {
+        if (SRC.id === "ct") { noMore = true; return; }   // server 4: its own history only
         older = embOlder(tf, first); fromEmb = true; embGen = gen;
         if (!older.length) { noMore = true; return; }
       }
@@ -5497,7 +5875,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
       paint(bars);
       if (range) chart.timeScale().setVisibleLogicalRange({ from: range.from + older.length, to: range.to + older.length });
       if (fromEmb) { if (older.length < 1000) noMore = true; }
-      else if (rawN < 1000 && SRC.id !== "deriv") { if (EMB_TF[tf] && embHas(SYMID)) embGen = gen; else noMore = true; }   // Deriv pages can be shorter than asked: keep going until one comes back empty
+      else if (rawN < 1000 && SRC.id !== "deriv" && SRC.id !== "ct") { if (EMB_TF[tf] && embHas(SYMID)) embGen = gen; else noMore = true; }   // Deriv pages can be shorter than asked: keep going until one comes back empty
     }).catch(function () {}).then(function () { loadingMore = false; });
   }
   window.__goldRange = function () { return { first: full.length ? full[0].time : null, last: full.length ? full[full.length - 1].time : null, n: full.length, emb: full.filter(function (b) { return b.emb; }).length }; };
@@ -5645,6 +6023,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
 
   function closeWS() {
     try { dvStopLive(); } catch (e) {}
+    try { ctStopLive(); } catch (e) {}
     try { clearInterval(capTimer); } catch (e) {}
     clearTimeout(retryTimer);
     clearInterval(watchdog);
@@ -5866,6 +6245,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
     if (SRC.id === "oanda") { startOandaLive(myGen); return; }
     if (SRC.id === "cap" || SYM.cap) { startCapLive(myGen); return; }
     if (SRC.id === "meta") { startMetaLive(myGen); return; }
+    if (SRC.id === "ct") { startCtLive(myGen); return; }
     if (SRC.id === "deriv") { startDerivLive(myGen); return; }
     var wh = SRC.id === "bfut" ? FUT_WS : WS_HOSTS;
     if (rest.proxy) wh = [rest.proxy.replace(/^http/, "ws") + (SRC.id === "bfut" ? "/fut" : "")].concat(wh);
@@ -5962,12 +6342,12 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
     });
     return BC.wait;
   }
-  function bcKey(k) { return (SRC.id || "") + "|" + (SRC.id === "meta" ? (typeof metaName === "function" ? metaName() : SYMID) : SYMID) + "|" + k; }
+  function bcKey(k) { if (SRC.id === "ct") return "ct|" + ((ctCfgRead() || {}).acct || "") + "|" + ctNameNow() + "|" + k; return (SRC.id || "") + "|" + (SRC.id === "meta" ? (typeof metaName === "function" ? metaName() : SYMID) : SYMID) + "|" + k; }
   function bcGet(k) {
     if (SCANW) return Promise.resolve(null);
     // the current source first; if it has nothing yet (first run, or the source just fell back), any other source of the same pair
     var keys = [bcKey(k)];
-    ["meta", "bfut", "binance", "oanda"].forEach(function (sid) { var kk = sid + "|" + (sid === "meta" ? (typeof metaName === "function" ? metaName() : SYMID) : SYMID) + "|" + k; if (keys.indexOf(kk) < 0) keys.push(kk); });
+    if (SRC.id !== "ct") ["meta", "bfut", "binance", "oanda"].forEach(function (sid) { var kk = sid + "|" + (sid === "meta" ? (typeof metaName === "function" ? metaName() : SYMID) : SYMID) + "|" + k; if (keys.indexOf(kk) < 0) keys.push(kk); });
     return bcOpen().then(function (db) {
       if (!db) return null;
       return new Promise(function (res) {
@@ -6096,6 +6476,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
       setStatus("off", "غير متصل، تتم إعادة المحاولة");
       loadRetryT = setTimeout(function () { if (myGen === gen) loadTF(tf, "retry"); }, loadRetryMs);
       loadRetryMs = Math.min(30000, Math.round(loadRetryMs * 1.7));
+      if (SRC.id === "ct" && err && err.ct === "CT_NOSYM") { clearTimeout(loadRetryT); setStatus("off", "الأصل ده مش موجود على سيرفر 4"); $("overlay-msg").innerHTML = mesc(ctMsg(err)); $("overlay").hidden = false; return; }
       if (silent || fromCache) { if (fromCache) setStatus("off", "عرض آخر نسخة محفوظة، تتم إعادة المحاولة"); return; }
       $("overlay-msg").innerHTML =
         "تعذر الاتصال بمصدر الأسعار.<br><br>" +
@@ -6103,6 +6484,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
         "احفظ الملف وافتحه بمتصفح عادي مثل Chrome أو Safari.<br><br>" +
         "وإذا كنت في متصفح عادي، فغالبًا Binance محجوب على شبكتك. جرّب شبكة أخرى أو VPN." +
         "<br><small style=\"color:var(--mute);direction:ltr;display:block;margin-top:10px\">" + String(err && err.message || err) + "</small>";
+      if (SRC.id === "ct") $("overlay-msg").innerHTML = mesc(ctMsg(err)) + "<br><br>بتتم إعادة المحاولة تلقائيًا. سيرفر 4 ما بيتحوّلش لسيرفر تاني لوحده.";
       if (SRC.id === "meta") $("overlay-msg").innerHTML = "تعذر تحميل هذا الفريم من السيرفر، وتتم إعادة المحاولة تلقائيًا.<br><small style=\"color:var(--mute);direction:ltr;display:block;margin-top:10px\">" + metaMsg(err) + " | " + String(err && err.message || err) + "</small>";
       $("overlay").hidden = false;
     });
@@ -6117,7 +6499,12 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
       document.querySelectorAll("#srcseg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === pick)); });
       document.querySelectorAll("#srcenv button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === env)); });
       var isM = pick === "meta" || pick === "meta2";
-      $("srcoanda").hidden = pick !== "oanda"; $("srcmeta").hidden = true; $("srcbin").hidden = true;   // servers 2/3 are built in like server 1: no fields shown
+      $("srcoanda").hidden = pick !== "oanda"; $("srcmeta").hidden = true; $("srcbin").hidden = true; $("srcct").hidden = pick !== "ct" || ctPresetOk();   // built into the project: nothing shown, like servers 2 / 3
+      if (pick === "ct" && sync.last !== pick) {   // built into the project: no fields, like servers 2 / 3
+        var cc = ctCfgRead() || {}, bi = cc.src === "preset";
+        Array.prototype.forEach.call($("srcct").children, function (x) { if (x.id !== "ctinfo") x.hidden = bi; }); $("ctcid").value = cc.cid || ""; $("ctsec").value = cc.sec || ""; $("ctat").value = cc.at || ""; $("ctrt").value = cc.rt || ""; $("ctlogin").value = cc.login || "";
+        var hs = ctHub().status(); $("ctinfo").textContent = bi ? "سيرفر 4 مدمج في المشروع — اضغط «اختيار»" + (cc.acct ? " (حساب " + (cc.live === false ? "Demo" : "Live") + " " + (cc.loginN || "") + ")" : "") : cc.acct ? "متصل بحساب " + (cc.live === false ? "Demo" : "Live") + " " + (cc.loginN || "") + (hs.n ? " · " + hs.n + " رمز" : "") : "";
+      }   // servers 2/3 are built in like server 1: no fields shown
       if (sync.last !== pick) msg("");
       if (isM && sync.last !== pick) {   // each broker slot shows its own account
         var sl = pick === "meta2" ? (META_S2 || {}) : (META.slot ? META_BASE : META);
@@ -6206,7 +6593,28 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
             "تعذر الاتصال بـ MetaApi (" + m + ")", "bad");
       });
     }
+    function ctSave() {   // «سيرفر 4»: keep the fields on this device, connect, read the account's symbols, then switch
+      var v = function (id) { return $(id).value.trim(); }, c0 = ctCfgRead() || {}, c;
+      if (c0.src === "preset") c = null;   // built in: nothing to type
+      else {
+        c = { cid: v("ctcid"), sec: v("ctsec"), at: v("ctat"), rt: v("ctrt"), login: v("ctlogin") };
+        if (!c.cid || !c.sec || !c.at) { msg("اكتب Client ID و Client Secret و Access Token", "bad"); return; }
+        if (c0.acct && c0.cid === c.cid && (c0.loginSet || "") === c.login) { c.acct = c0.acct; c.live = c0.live; c.loginN = c0.loginN; c.loginSet = c0.loginSet; }
+        try { localStorage.setItem("gold-ct", JSON.stringify(c)); } catch (e) {}
+      }
+      var H = ctHub(); H.reset();
+      msg("جارٍ الاتصال بسيرفر 4…");
+      H.ready().then(function (st) {
+        msg("اتصل ✓ حساب " + (st.live ? "Live" : "Demo") + " " + (st.login || "") + " — جارٍ جلب الرموز…");
+        return H.symbols(true).then(function (l) { return [st, l]; });
+      }).then(function (r) {
+        msg("✓ سيرفر 4 اتصل: " + r[1].length + " رمز", "ok");
+        try { tvToast("سيرفر 4 اتصل ✓ " + r[1].length + " رمز"); } catch (e) {}
+        SRC.id = "ct"; applySrc();
+      }).catch(function (e) { msg(ctMsg(e), "bad"); });
+    }
     $("srcsave").addEventListener("click", function () {
+      if (pick === "ct") { ctSave(); return; }
       if (pick === "meta" || pick === "meta2") {
         var sn = pick === "meta2" ? 1 : 0;
         try { $("mmain").checked = true; } catch (e) {}
@@ -17713,6 +18121,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
       try { drShapeLbl(d, G, W); } catch (e) {}
       drHW = false;
       if (d.tool !== "brush" && d.tool !== "marker") d.pts.forEach(function (p) { var q = drPx(p); if (q) G.pts.push(q); });
+      if (d.lk && (d.id === dr.sel || d.id === dr.hover || dr.multi.indexOf(d.id) >= 0) && G.pts[0]) { dx.save(); dx.font = "11px sans-serif"; dx.textAlign = "center"; dx.textBaseline = "middle"; dx.fillText("🔒", G.pts[0].x - 12, G.pts[0].y - 12); dx.restore(); }
       if (d.al && d.al.on) { var q0 = G.pts[0]; if (q0) { dx.font = "12px sans-serif"; dx.textAlign = "center"; dx.textBaseline = "middle"; dx.fillStyle = "#f5a623"; dx.fillText("🔔", q0.x, q0.y - 12); } }
       geo[d.id] = G;
     });
@@ -17844,7 +18253,8 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
     if (td && td.lv) st.lv = JSON.parse(JSON.stringify(td.lv));
     if (tool === "trend" && td && td.flat) st.flat = true;
     if (td) { if (td.c) st.c = td.c; if (td.w) st.w = td.w; if (td.d != null) st.d = td.d; if (td.f != null && !DR_NOFILL[tool]) st.f = td.f; if (td.fo != null) st.fo = td.fo; if (td.c2 != null) st.c2 = td.c2; if (td.nb != null) st.nb = td.nb; if (td.hw) st.hw = 1; }
-    if (td && td.st) { var c0 = JSON.parse(JSON.stringify(td.st)); delete c0.txt; for (var k0 in c0) st[k0] = c0[k0]; }   // the user's own default (saved from a drawing)
+    if (td && td.st) { var c0 = JSON.parse(JSON.stringify(td.st)); delete c0.txt; delete c0.lbl; for (var k0 in c0) st[k0] = c0[k0]; }   // the user's own default (saved from a drawing)
+    if (td && td.tplTx) { if (td.tplTx.txt) st.txt = td.tplTx.txt; if (td.tplTx.lbl) st.lbl = td.tplTx.lbl; }   // a template with words chosen for this tool
     return st;
   }
   function setTool(k) {
@@ -17956,7 +18366,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
     m.innerHTML = "<div class='dct'>قوالب · " + esc(nm) + (ids.length > 1 ? " · " + ids.length + " رسمات" : "") + "</div>" +
       "<button type='button' data-a='fac'>الشكل الأصلي (المصنع)</button>" +
       (hasDef ? "<button type='button' data-a='def'>★ الافتراضي بتاعي</button>" : "") +
-      (L.length ? "<div class='dcs'></div>" + L.map(function (t2, i) { var s2 = t2.st || {}; return "<div class='dcr'><button type='button' data-a='ap' data-i='" + i + "'><i class='tpv' style='border-top:" + Math.max(1, Math.min(4, s2.w || 2)) + "px " + ["solid", "dashed", "dotted"][s2.d || 0] + " " + esc(s2.c || "#2962ff") + (s2.f > 0 ? ";background:" + esc(s2.c || "#2962ff") + "33" : "") + "'></i>" + esc(t2.name) + (t2.st && t2.st.lbl ? " <small>" + esc(String(t2.st.lbl).slice(0, 14)) + "</small>" : "") + "</button><button type='button' class='dcx' data-a='rm' data-i='" + i + "' title='حذف القالب'>✕</button></div>"; }).join("") : "") +
+      (L.length ? "<div class='dcs'></div>" + L.map(function (t2, i) { var s2 = t2.st || {}; return "<div class='dcr'><button type='button' data-a='ap' data-i='" + i + "'><i class='tpv' style='border-top:" + Math.max(1, Math.min(4, s2.w || 2)) + "px " + ["solid", "dashed", "dotted"][s2.d || 0] + " " + esc(s2.c || "#2962ff") + (s2.f > 0 ? ";background:" + esc(s2.c || "#2962ff") + "33" : "") + "'></i>" + esc(t2.name) + "</button><button type='button' class='dcx' data-a='rm' data-i='" + i + "' title='حذف القالب'>✕</button></div>"; }).join("") : "") +
       "<div class='dcs'></div><div class='dcr'><input type='text' id='drctx-n' placeholder='اسم القالب…' maxlength='30'><button type='button' data-a='sv'>حفظ</button></div>" +
       "<button type='button' data-a='mkdef'>★ خلي الشكل ده الافتراضي لـ " + esc(nm) + "</button>" +
       (hasDef ? "<button type='button' data-a='rsdef'>↺ رجّع الافتراضي للأصلي</button>" : "") +
@@ -17971,7 +18381,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
     }
     var apply = function (stT, keepTxt) {
       drPush();
-      drSelIds().forEach(function (id) { var x2 = drGet(id); if (!x2) return; var c1 = JSON.parse(JSON.stringify(stT)); if (keepTxt || DR_TXT[x2.tool]) { c1.txt = x2.st.txt; } var lv0 = x2.st.lv; x2.st = c1; if (!c1.lv && lv0) x2.st.lv = lv0; });
+      drSelIds().forEach(function (id) { var x2 = drGet(id); if (!x2) return; var c1 = JSON.parse(JSON.stringify(stT)); if (!(c1.txt || c1.lbl)) { c1.txt = x2.st.txt; c1.lbl = x2.st.lbl; if (c1.txt == null) delete c1.txt; if (c1.lbl == null) delete c1.lbl; } var lv0 = x2.st.lv; x2.st = c1; if (!c1.lv && lv0) x2.st.lv = lv0; });
       drChanged();
     };
     m.onclick = function (ev) {
@@ -17980,8 +18390,8 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
       else if (a === "def") apply(drNewSt(tool), true);
       else if (a === "ap" && L[i]) apply(L[i].st, true);
       else if (a === "rm" && L[i]) { L.splice(i, 1); drSave(); drTplMenu(x, y, fromBar); return; }
-      else if (a === "sv") { var nmI = $("drctx-n").value.trim() || ("قالب " + (L.length + 1)); var sv = JSON.parse(JSON.stringify(d.st)); delete sv.txt; L.push({ name: nmI, st: sv }); drSave(); drQuiet("✓ اتحفظ القالب: " + nmI); drTplMenu(x, y, fromBar); return; }   // stays open: the new template shows in the list
-      else if (a === "mkdef") { var sv2 = JSON.parse(JSON.stringify(d.st)); delete sv2.txt; dr.toolDef[tool] = Object.assign({}, dr.toolDef[tool] || {}, { c: d.st.c, w: d.st.w, d: d.st.d, f: d.st.f, st: sv2 }); drSave(); drQuiet("أي " + nm + " جديد هيترسم بالشكل ده"); }
+      else if (a === "sv") { var nmI = $("drctx-n").value.trim() || ("قالب " + (L.length + 1)); var sv = JSON.parse(JSON.stringify(d.st)); L.push({ name: nmI, st: sv }); drSave(); drQuiet("✓ اتحفظ القالب: " + nmI); drTplMenu(x, y, fromBar); return; }   // stays open: the new template shows in the list
+      else if (a === "mkdef") { var sv2 = JSON.parse(JSON.stringify(d.st)); delete sv2.txt; delete sv2.lbl; dr.toolDef[tool] = Object.assign({}, dr.toolDef[tool] || {}, { c: d.st.c, w: d.st.w, d: d.st.d, f: d.st.f, st: sv2, tplTx: undefined }); drSave(); drQuiet("أي " + nm + " جديد هيترسم بالشكل ده"); }
       else if (a === "rsdef") { delete dr.toolDef[tool]; drSave(); drQuiet("رجع الافتراضي الأصلي لـ " + nm); }
       else if (a === "lb") { m.hidden = true; drTextEdit(d, false, DR_LBL[tool] ? "lbl" : "txt"); return; }
       m.hidden = true;
@@ -18051,6 +18461,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
       var d = drGet(hit.id);
       if (dr.multi.length && dr.multi.indexOf(hit.id) < 0) dr.multi = [];
       if (dr.sel !== hit.id) { dr.sel = hit.id; drSyncUI(); }
+      if (d && d.lk) { dr.rev++; return; }   // locked: selected, never moved
       drPush();
       dr.drag = { id: hit.id, h: hit.h, x: p.x, y: p.y, orig: d.pts.map(function (q) { return drPx(q); }), pts0: JSON.parse(JSON.stringify(d.pts)), moved: false };
       dr.rev++;
@@ -18091,7 +18502,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
     if (dr.ctrlPend) {   // Ctrl + drag: a copy of the drawing follows the mouse, the original stays
       var cp = dr.ctrlPend; if (Math.hypot(p.x - cp.x, p.y - cp.y) < 4) return;
       dr.ctrlPend = null; var src = drGet(cp.id); if (!src) return;
-      drPush(); var nd = JSON.parse(JSON.stringify(src)); nd.id = dr.nid++; delete nd._editing; dr.list.push(nd);
+      drPush(); var nd = JSON.parse(JSON.stringify(src)); nd.id = dr.nid++; delete nd._editing; delete nd.lk; dr.list.push(nd);
       dr.sel = nd.id; dr.multi = []; drSyncUI();
       dr.drag = { id: nd.id, h: -1, x: cp.x, y: cp.y, orig: nd.pts.map(function (q) { return drPx(q); }), pts0: JSON.parse(JSON.stringify(nd.pts)), moved: true, dup: true };
       dr.rev++;
@@ -18783,6 +19194,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
     na: [function () { return naOn; }, function (v) { if (naOn !== v) $("t-na").click(); }, "#nabar .ictsum", 4000],
     as: [function () { return asOn; }, function (v) { if (asOn !== v) $("t-as").click(); }, "#asbar .ictsum", 4000]
   };
+  var ZN_OWN = {};   // ui2: the old drawing for every school (the engine route is kept for later, switched off)   // read by the school's own engine (the same one the chart uses)
   var ZN_SB = { ict: ["ict"], msnr: ["msnr"], classic: ["classic", "mom"], elliott: ["elliott"], ap: ["ap"], pa: ["pa", "mom", "oth"] };
   var ZN_PANEL = { ict: "#ictbar", msnr: "#msbar", classic: "#clbar", elliott: "#ewbar", harmonic: "#hmbar", ap: "#apbar", vp: "#vpbar", sk: "#skbar", ww: "#wwbar", ta: "#tabar", na: "#nabar", as: "#asbar" };
   function znChipsAll(k) {   // every layer of the school on for the analysis (the same rule as the panel's «إظهار الكل»); the user's choice is kept to restore
@@ -18815,6 +19227,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
     var ref = chartType === "line" ? line : candles, used = {};
     cx.font = "700 10px " + (getComputedStyle(document.body).fontFamily || "sans-serif"); cx.textBaseline = "middle";
     var F = C.focus;
+    if (F) znPivotLine(F, ref, L, R);
     if (F) {
       var fx = znX(F.i), fy = ref.priceToCoordinate(F.p);
       if (fx != null && fy != null) {
@@ -18843,6 +19256,29 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
     try { cx.direction = "ltr"; } catch (e3) {} cx.textAlign = "left";
     cx.restore();
   }
+  function znPivots(F) {   // the two points an event joins, when its engine gave them
+    var X0 = F && F.x || {};
+    if (X0.p1T && X0.p2T && isFinite(X0.p1) && isFinite(X0.p2)) return { a: [X0.p1T, +X0.p1], b: [X0.p2T, +X0.p2], osc: X0.osc, o1: X0.o1, o2: X0.o2 };
+    if (X0.prevT && isFinite(X0.prevLv)) return { a: [X0.prevT, +X0.prevLv], b: [F.t, isFinite(X0.lv) ? +X0.lv : F.p] };
+    return null;
+  }
+  function znPivotLine(F, ref, L, R) {
+    var pv = znPivots(F); if (!pv) return;
+    var i1 = znIdxT(pv.a[0]), i2 = znIdxT(pv.b[0]); if (i1 < 0 || i2 < 0) return;
+    var x1 = znX(i1), x2 = znX(i2), y1 = ref.priceToCoordinate(pv.a[1]), y2 = ref.priceToCoordinate(pv.b[1]); if (x1 == null || x2 == null || y1 == null || y2 == null) return;
+    var col = F.d > 0 ? "#089981" : F.d < 0 ? "#f23645" : "#7aa2ff", low = pv.a[1] <= Math.max(pv.a[1], pv.b[1]) && F.d > 0;
+    cx.save();
+    cx.strokeStyle = col; cx.lineWidth = 2.4; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke();
+    [[x1, y1, "1"], [x2, y2, "2"]].forEach(function (q) { cx.beginPath(); cx.arc(q[0], q[1], 7, 0, 7); cx.fillStyle = "rgba(14,16,22,.95)"; cx.fill(); cx.lineWidth = 1.8; cx.stroke(); cx.fillStyle = col; cx.font = "700 10px sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(q[2], q[0], q[1] + 0.5); });
+    if (pv.osc) {   // the oscillator went the other way: its two values next to the line
+      var nm = { rsi: "RSI", macd: "MACD", stoch: "Stoch" }[pv.osc] || pv.osc, d = function (v) { return Math.abs(v) >= 10 ? (+v).toFixed(1) : (+v).toFixed(4).replace(/0+$/, "").replace(/\.$/, ""); };
+      var t = nm + ": " + d(pv.o1) + " → " + d(pv.o2), mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + (F.d > 0 ? 22 : -22);
+      cx.font = "700 11px sans-serif"; var tw = cx.measureText(t).width + 14;
+      cx.fillStyle = "rgba(14,16,22,.92)"; cx.strokeStyle = col; cx.lineWidth = 1; cx.beginPath(); if (cx.roundRect) cx.roundRect(mx - tw / 2, my - 10, tw, 20, 10); else cx.rect(mx - tw / 2, my - 10, tw, 20); cx.fill(); cx.stroke();
+      cx.fillStyle = col; cx.textAlign = "center"; cx.textBaseline = "middle"; try { cx.direction = "ltr"; } catch (e) {} cx.fillText(t, mx, my + 0.5);
+    }
+    cx.restore();
+  }
   var ZN_CTX = /Premium|Discount|الجلسات|جلسة|السياق|Kill|كيل زون|Equilibrium|منتصف النطاق|اليوم السابق|Asian|OTE|الحالة/i;
   var ZN_KEY = /AMD|CRT|2022|MSS|Market Maker|MMM|SMT|هيكل|BOS|CHoCH|السيولة|سحب|Sweep|QML|دايفرجنس|Divergence|نموذج|Breakout|الدافع|التصحيح|المستويات|الإعدادات|الترند|Engulfing|ابتلاع|شمعة|شموع|Order Block|Breaker|FVG|رأس|قمة مزدوجة|قاع مزدوج|مثلث|وتد|علم|Pin|Doji|Hammer|Unicorn|يونيكورن/i;
   function znIsCtx(e) { return ZN_CTX.test((e.R.cat || "") + " " + (e.R.ar || "")) || !e.d && !ZN_KEY.test(e.R.ar || ""); }
@@ -18864,7 +19300,7 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
         if (!sch.some(function (s) { return sb2InSec(R, s); })) return;
         if (!(e.evT >= t0 && e.evT <= t1)) return;
         var i = znIdxT(e.evT); if (i < 0) return;
-        seen[e.id] = 1; out.push({ i: i, t: e.evT, d: e.d != null ? e.d : R.d, p: znEvPrice(e, bars[i]), s: znShort(R), R: R, dq: e.dq });
+        seen[e.id] = 1; out.push({ i: i, t: e.evT, d: e.d != null ? e.d : R.d, p: znEvPrice(e, bars[i]), s: znShort(R), R: R, dq: e.dq, x: e });
       });
     });
     return out.sort(function (a, b) { return a.t - b.t; });
@@ -18917,29 +19353,19 @@ function zShade(g, x0, yt, x1, yb, fc, a, edge) {
     ZN.prevEng = null; ovForce = true; try { ewDirtyNow(); } catch (e) {}
   }
   function znEngSum(k, name, C) {
-    var all = C.all || [], ev = all.filter(function (e) { return !znIsCtx(e); }), ctx = all.length - ev.length, nb = ev.filter(function (e) { return e.d > 0; }).length, ns = ev.filter(function (e) { return e.d < 0; }).length, notes = [];
-    var E = ZN_ENG[k], win = E ? E[3] : 0;
-    if (ZN_SB[k]) {
-      if (ev.length) {
-        var w = 0; ev.forEach(function (e) { w += (e.d || 0) * (0.5 + 0.5 * (e.i - C.i0) / Math.max(1, C.i1 - C.i0)); });
-notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ? " (+" + ctx + " سياق: بريميوم/ديسكاونت، جلسات…)" : "") + ": <span class='up'>" + nb + " شراء</span> · <span class='dn'>" + ns + " بيع</span> → الميل: <b>" + (Math.abs(w) < 0.6 ? "محايد" : w > 0 ? "<span class='up'>شراء</span>" : "<span class='dn'>بيع</span>") + "</b>");
-        var cat = {}; ev.forEach(function (e) { var c = e.R.cat || "أخرى"; cat[c] = (cat[c] || 0) + 1; });
-        notes.push(Object.keys(cat).map(function (c) { return c + ": " + cat[c]; }).join(" · "));
-        var dd = {}, last = [];
-        ev.slice().reverse().forEach(function (e) { var kk = e.R.id + "|" + e.t; if (dd[kk]) { dd[kk].n++; return; } e.n = 1; dd[kk] = e; last.push(e); });
-        C.list = last;
-        notes.push("<div class='znev'><div class='znevh'>اضغط على أي حدث عشان يظهر لوحده على الشارت</div>" + last.map(function (e, qi) { return "<div data-zev='" + qi + "' class='" + (e.d > 0 ? "up" : e.d < 0 ? "dn" : "") + "'><i>" + tnDate(e.t) + "</i>" + (e.d > 0 ? "▲ " : e.d < 0 ? "▼ " : "• ") + stEsc(e.R.ar || e.s) + (e.n > 1 ? " <small>×" + e.n + "</small>" : "") + (e.dq && e.dq !== "OK" ? " <small>(" + e.dq + ")</small>" : "") + "</div>"; }).join("") + "</div>");
-      } else notes.push("مفيش تأكيدات من منشئ V2 لهالمدرسة جوه المنطقة دي على فريم " + (TV_LBL[tf] || tf) + ".");
-    }
+    var E = ZN_ENG[k], win = E ? E[3] : 0, notes = [];
+    if (ZN_SB[k]) { ZN.found = C.all || []; ZN.foundSt = "ok"; } else { ZN.found = null; ZN.foundSt = "none"; }
     if (E) {
       var el = document.querySelector(E[2]), tx = el ? (el.innerText || "").trim() : "";
-      if (tx) notes.push("<details" + (ZN_SB[k] ? "" : " open") + "><summary>ملخص المدرسة نفسها</summary><div class='znes'>" + stEsc(tx.slice(0, 1400)).replace(/\n+/g, "<br>") + "</div></details>");
+      if (tx) notes.push("<details" + (ZN_SB[k] ? "" : " open") + "><summary>📝 ملخص المدرسة</summary><div class='znes'>" + stEsc(tx.slice(0, 1400)).replace(/\n+/g, "<br>") + "</div></details>");
       if (win && C.i0 < bars.length - win) notes.push("⚠ المدرسة دي بتحلل آخر " + win + " شمعة، وجزء من المنطقة أقدم من كده فممكن يبان فاضي. قرّب المنطقة أو استخدم الريبلاي.");
     }
     var c = $("znsum"); if (!c) { znSum(name, { notes: [] }, 0); c = $("znsum"); }
-    c.dataset.grp = ""; c.dataset.eng = "1";
-    c.innerHTML = "<div class='znh'><b>" + name + "</b><small>" + (C.i1 - C.i0 + 1) + " شمعة · " + (TV_LBL[tf] || tf) + "</small><button type='button' data-za='min' title='تصغير / تكبير'>▾</button><button type='button' data-za='end'>✕</button></div><div class='znb'>" + notes.map(function (t) { return "<div class='znl'>" + t + "</div>"; }).join("") + "</div><div class='znf'><button type='button' data-za='all'>كل العلامات</button><button type='button' data-za='marks'>▲▼ إخفاء العلامات</button><button type='button' data-za='keep'>📌 سيب المدرسة على الشارت كله</button><button type='button' data-za='again'>🎯 حلّل منطقة تانية</button><button type='button' data-za='end'>إنهاء</button></div><div class='znn'>الرسم من محرك المدرسة نفسه، والعلامات ▲▼ هي تأكيدات منشئ الاستراتيجيات V2 · مش توصية</div>";
+    c.dataset.grp = ""; c.dataset.eng = "1"; c.classList.remove("znmin");
+    c.innerHTML = "<div class='znh'><b>" + name + "</b><small>" + (C.i1 - C.i0 + 1) + " شمعة · " + (TV_LBL[tf] || tf) + "</small><button type='button' data-za='min' title='تصغير / تكبير'>▾</button><button type='button' data-za='end'>✕</button></div><div class='znb'><div id='znkpi'></div><div id='znfound'></div>" + notes.map(function (t) { return "<div class='znsec'>" + t + "</div>"; }).join("") + "</div>" +
+      "<div class='znf'><button type='button' data-za='keep' title='سيب المدرسة شغالة على الشارت كله'>📌 خليها على الشارت</button><button type='button' data-za='again'>🎯 منطقة تانية</button></div><div class='znn'>تحليل آلي بقواعد المدرسة نفسها · مش توصية</div>";
     c.hidden = false;
+    znFoundRender();
   }
   function znRun(k) {
     var s = ZN.sel; if (!s) return; znEl();
@@ -18948,7 +19374,8 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     znTheme();
     try { var vr0 = chart.timeScale().getVisibleLogicalRange(), nb0 = s.ib - s.ia + 1, pad0 = Math.max(4, Math.round(nb0 * 0.08)); if (vr0 && (s.ia < vr0.from || s.ib > vr0.to || window.innerWidth < 700)) chart.timeScale().setVisibleLogicalRange({ from: s.ia - pad0, to: s.ib + pad0 + (s.ib >= bars.length - 2 ? 12 : 4) }); } catch (e) {}
     var name = (ZN_SCH.filter(function (x) { return x[0] === k; })[0] || [0, k])[1], gk = ZN_GENOF[k], sbs = ZN_SB[k];
-    ZN.k = k; ZN.name = name; ZN.found = null; ZN.gOpen = -1; ZN.foundSt = sbs ? "busy" : "none";
+    ZN.k = k; ZN.name = name; ZN.found = null; ZN.gOpen = -1; ZN.foundSt = sbs ? "busy" : "none"; ZN.catOpen = {};
+    if (ZN_ENG[k] && ZN_OWN[k]) { if (ZN.last && dr.list.some(function (d) { return d.grp === ZN.last; })) { drPush(); dr.list = dr.list.filter(function (d) { return d.grp !== ZN.last; }); drChanged(); } ZN.last = null; ZN.clip = null; znEngRun(k, name); return; }   // the school itself, on exactly this area
     if (sbs) {
       var need = { tf: {} }; need.tf[tf] = {}; sbs.forEach(function (q) { need.tf[tf][q] = true; });
       var my = ZN.runId = (ZN.runId || 0) + 1, t0 = bars[s.ia].time, t1 = bars[s.ib].time, fin = function (L) { if (my !== ZN.runId) return; ZN.found = L || []; ZN.foundSt = "ok"; if (ZN.clip && ZN.clip.simple && !gk) { ZN.clip.all = ZN.found; ZN.clip.ev = znPickMarks(ZN.found, s.ia, s.ib); ovForce = true; } znFoundRender(); };
@@ -19177,6 +19604,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
   function znSum(name, R, cnt) {
     var c = $("znsum"); if (!c) { c = document.createElement("div"); c.id = "znsum"; document.body.appendChild(c);
       c.addEventListener("click", function (ev) {
+        var zc = ev.target.closest("[data-zc]"); if (zc) { ZN.catOpen = ZN.catOpen || {}; var cn = zc.dataset.zc; ZN.catOpen[cn] = !ZN.catOpen[cn]; znFoundRender(); return; }
         var zg = ev.target.closest("[data-zg]"), zi = ev.target.closest("[data-zi]");
         if (zi) { var pp = zi.dataset.zi.split(":"), g0 = (ZN.groups || [])[+pp[0]], e9 = g0 && g0.ev[+pp[1]]; if (e9) { var same9 = ZN.clip && ZN.clip.focus === e9; znShowGroup(+pp[0], same9 ? null : e9); znFoundRender(); znMobFold(); } return; }
         if (zg) { var gi = +zg.dataset.zg; if (ZN.gOpen === gi) { ZN.gOpen = -1; znModelOff(); } else { ZN.gOpen = gi; znShowGroup(gi); znMobFold(); } znFoundRender(); return; }
@@ -19213,35 +19641,43 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     znFoundRender();
   }
   // «اتكشف في المنطقة دي»: the school's own models / confirmations, grouped; a tap shows them on the chart, a second tap on one shows it alone
-  function znFoundRender() {   // the dashboard: what was found, how much of it, which way it leans — and the list, each kind with its share
+  var ZN_CATS = [[/دايفرجنس|Divergence|SMT/i, "〰 دايفرجنس"], [/CRT|AMD|MMM|Market Maker|2022|Unicorn|يونيكورن|Silver Bullet|سيلفر/i, "🎯 موديلات ICT"], [/PD arrays|Order Block|Breaker|FVG|Mitigation|BPR|IFVG|أوردر بلوك/i, "🧩 مناطق OB / FVG"], [/شموع|شمعة|Candle|ابتلاع|Engulf|دوجي|Doji|هامر|Hammer|بن بار|Pin/i, "🕯 شموع"], [/فيبو|Fib/i, "🌀 فيبوناتشي"], [/موج|Wave/i, "🌊 موجات"], [/ترند|Trend/i, "📈 ترند لاين"], [/لمس/i, "👆 لمسات على المستويات"], [/الإعدادات|إعداد|Setup/i, "⚙ إعدادات دخول"], [/كسر|اختراق|Break|BOS|CHoCH|MSS/i, "💥 كسر واختراق"], [/نموذج|نماذج|رأس|مزدوج|مثلث|وتد|علم|Head|Double|Triangle|Wedge|Flag|QM|QML|Quasimodo/i, "🔺 نماذج فنية"], [/دعم|مقاومة|مستوى|المستويات|SnR|Support|Resistance|Level/i, "🧱 دعم ومقاومة"], [/سيولة|سحب|Sweep|Liquidity/i, "💧 سيولة"], [/هيكل|قمم|قيعان|HH|LL|Structure/i, "🏗 هيكل السوق"], [/RSI|MACD|ستوكاستك|Stoch|زخم|Momentum|تشبع/i, "📊 الزخم"]];
+  function znCatOf(g) {   // the section a kind goes in: by the engine's own category first, then by its name
+    var c0 = g.ev[0].R.cat || "", q;
+    for (q = 0; q < ZN_CATS.length; q++) if (ZN_CATS[q][0].test(c0)) return ZN_CATS[q][1];
+    for (q = 0; q < ZN_CATS.length; q++) if (ZN_CATS[q][0].test(g.t)) return ZN_CATS[q][1];
+    return "📌 تانية";
+  }
+  function znFoundRender() {   // one line: which way the area leans · then the kinds found, in sections that open with a tap; a kind opened = drawn on the chart
     var box = $("znfound"), kp = $("znkpi"); if (!box) return;
     if (ZN.foundSt === "none") { box.innerHTML = ""; if (kp) kp.innerHTML = ""; return; }
-    if (ZN.foundSt === "busy") {
-      if (kp) kp.innerHTML = "<div class='zkpi'>" + [0, 1, 2, 3].map(function () { return "<div class='zk sk'><i></i><b></b></div>"; }).join("") + "</div>";
-      box.innerHTML = "<div class='znsec'><div class='znst'>🔎 بيدوّر على النماذج والتأكيدات في المنطقة…</div><div class='zskl'><i></i><i></i><i></i></div></div>"; return;
-    }
+    if (ZN.foundSt === "busy") { if (kp) kp.innerHTML = ""; box.innerHTML = "<div class='znsec'><div class='znst'>🔎 بيدوّر على النماذج في المنطقة…</div><div class='zskl'><i></i><i></i><i></i></div></div>"; return; }
     var all = ZN.found || [], key = all.filter(function (e) { return !znIsCtx(e); }), G = {}, order = [];
     key.forEach(function (e) { e.pr = e.pr != null ? e.pr : znPri(e); var g = String(e.R.ar || e.R.en || e.R.id).replace(/\s*\((شراء|بيع|bullish|bearish)\)\s*$/i, "").trim(); if (!G[g]) { G[g] = { t: g, ev: [], pr: e.pr, up: 0, dn: 0, seen: {} }; order.push(g); } var x = G[g], kk = e.R.id + "|" + e.t; if (x.seen[kk]) return; x.seen[kk] = 1; x.ev.push(e); if (e.d > 0) x.up++; else if (e.d < 0) x.dn++; x.pr = Math.max(x.pr, e.pr); });
     var L = ZN.groups = order.map(function (g) { return G[g]; }).sort(function (a, b) { return b.pr - a.pr || b.ev.length - a.ev.length; });
-    if (!L.length) { if (kp) kp.innerHTML = ""; box.innerHTML = "<div class='znsec'><div class='znst'>🔎 مفيش نماذج أو تأكيدات تانية للمدرسة دي في المنطقة على فريم " + (TV_LBL[tf] || tf) + ".</div></div>"; return; }
-    var tot = 0, up = 0, dn = 0; L.forEach(function (g) { tot += g.ev.length; up += g.up; dn += g.dn; });
-    var dirN = up + dn, pu = dirN ? Math.round(up / dirN * 100) : 50, pd = dirN ? 100 - pu : 50, b0 = dirN ? (up - dn) / dirN : 0;
+    if (!L.length) { if (kp) kp.innerHTML = ""; box.innerHTML = "<div class='znsec'><div class='znst'>🔎 مفيش نماذج للمدرسة دي في المنطقة على فريم " + (TV_LBL[tf] || tf) + ".</div></div>"; return; }
+    var up = 0, dn = 0; L.forEach(function (g) { up += g.up; dn += g.dn; });
+    var dirN = up + dn, b0 = dirN ? (up - dn) / dirN : 0;
     var bias = b0 > 0.35 ? ["شراء قوي", "up"] : b0 > 0.1 ? ["يميل للشراء", "up"] : b0 < -0.35 ? ["بيع قوي", "dn"] : b0 < -0.1 ? ["يميل للبيع", "dn"] : ["محايد", ""];
-    if (kp) kp.innerHTML = "<div class='zkpi'>" +
-      "<div class='zk'><i>نماذج اتكشفت</i><b>" + L.length + "</b><small>" + tot + " مرة</small></div>" +
-      "<div class='zk'><i>شراء</i><b class='up'>" + pu + "%</b><small>" + up + " إشارة</small></div>" +
-      "<div class='zk'><i>بيع</i><b class='dn'>" + pd + "%</b><small>" + dn + " إشارة</small></div>" +
-      "<div class='zk'><i>الميل العام</i><b class='" + bias[1] + " zkb'>" + bias[0] + "</b><small>" + (TV_LBL[tf] || tf) + "</small></div></div>" +
-      "<div class='zbar' title='شراء " + pu + "% · بيع " + pd + "%'><span class='up' style='width:" + pu + "%'></span><span class='dn' style='width:" + pd + "%'></span></div>";
-    var mx = L.reduce(function (m, g) { return Math.max(m, g.ev.length); }, 1);
-    var h = "<div class='znsec'><div class='znst'>🔎 النماذج والتأكيدات <small>اضغط على أي واحد يظهر مرسوم</small></div>";
-    if (ZN.mod || ZN.hideGrp) h += "<div class='znback' data-zg='" + ZN.gOpen + "'>↩ ارجع للرسم البسيط</div>";
-    h += "<div class='zngr'>";
-    L.forEach(function (g, gi) {
-      var n = g.ev.length, share = Math.round(n / tot * 100), w = Math.max(4, Math.round(n / mx * 100)), gu = g.up + g.dn ? Math.round(g.up / (g.up + g.dn) * 100) : 50;
-      var ic = g.up && g.dn ? "<em class='zd mix'>▲▼</em>" : g.up ? "<em class='zd up'>▲</em>" : g.dn ? "<em class='zd dn'>▼</em>" : "<em class='zd'>•</em>";
-      h += "<div class='zng1" + (ZN.gOpen === gi ? " on" : "") + "' data-zg='" + gi + "'>" + ic + "<span class='zgn'><b>" + stEsc(g.t) + "</b><span class='zgb'><span style='width:" + w + "%'><i class='up' style='width:" + gu + "%'></i><i class='dn' style='width:" + (100 - gu) + "%'></i></span></span></span><span class='zgv'><b>" + share + "%</b><small>" + n + " مرة</small></span></div>";
-      if (ZN.gOpen === gi) h += "<div class='zngi'>" + g.ev.slice().reverse().map(function (e, j) { return "<div data-zi='" + gi + ":" + (g.ev.length - 1 - j) + "' class='" + (e.d > 0 ? "up" : e.d < 0 ? "dn" : "") + (ZN.clip && ZN.clip.focus === e ? " on" : "") + "'><i>" + tnDate(e.t) + "</i>" + (e.d > 0 ? "▲ " : e.d < 0 ? "▼ " : "• ") + stEsc(e.R.ar) + "</div>"; }).join("") + "</div>";
+    if (kp) kp.innerHTML = "<div class='zone'>الميل: <b class='" + bias[1] + "'>" + bias[0] + "</b><span class='up'>▲ " + up + " شراء</span><span class='dn'>▼ " + dn + " بيع</span></div>";
+    var C = {}, corder = []; L.forEach(function (g, gi) { var c = znCatOf(g); if (!C[c]) { C[c] = []; corder.push(c); } C[c].push(gi); });
+    if (!ZN.catOpen) ZN.catOpen = {};
+    if (ZN.gOpen >= 0 && L[ZN.gOpen]) ZN.catOpen[znCatOf(L[ZN.gOpen])] = 1;
+    var h = "<div class='znsec'><div class='znst'>🔎 اللي اتلقى في المنطقة <small>دوس على قسم يفتح، وعلى أي نموذج يترسم</small></div>";
+    if (ZN.mod || ZN.hideGrp) h += "<div class='znback' data-zg='" + ZN.gOpen + "'>↩ ارجع</div>";
+    h += "<div class='zcats'>";
+    corder.forEach(function (c) {
+      var gis = C[c], n = 0, cu = 0, cd = 0; gis.forEach(function (gi) { n += L[gi].ev.length; cu += L[gi].up; cd += L[gi].dn; });
+      var op = !!ZN.catOpen[c];
+      h += "<div class='zcat" + (op ? " on" : "") + "' data-zc='" + stEsc(c) + "'><span>" + (op ? "▾ " : "▸ ") + "<b>" + stEsc(c) + "</b></span><span class='zcn'>" + (cu ? "<i class='up'>▲" + cu + "</i>" : "") + (cd ? "<i class='dn'>▼" + cd + "</i>" : "") + "<em>" + gis.length + "</em></span></div>";
+      if (!op) return;
+      h += "<div class='zcin'>";
+      gis.forEach(function (gi) {
+        var g = L[gi], last = g.ev[g.ev.length - 1], ic = g.up && g.dn ? "<em class='zd mix'>▲▼</em>" : g.up ? "<em class='zd up'>▲</em>" : g.dn ? "<em class='zd dn'>▼</em>" : "<em class='zd'>•</em>";
+        h += "<div class='zng1" + (ZN.gOpen === gi ? " on" : "") + "' data-zg='" + gi + "'>" + ic + "<span class='zgn'><b>" + stEsc(g.t) + "</b><small>اتكرر " + g.ev.length + " مرة · آخر مرة " + tnDate(last.t) + "</small></span></div>";
+        if (ZN.gOpen === gi) h += "<div class='zngi'>" + g.ev.slice().reverse().map(function (e, j) { return "<div data-zi='" + gi + ":" + (g.ev.length - 1 - j) + "' class='" + (e.d > 0 ? "up" : e.d < 0 ? "dn" : "") + (ZN.clip && ZN.clip.focus === e ? " on" : "") + "'><i>" + tnDate(e.t) + "</i>" + (e.d > 0 ? "▲ " : e.d < 0 ? "▼ " : "• ") + stEsc(e.R.ar) + (znPivots(e) ? " <small>· خط بين النقطتين</small>" : "") + "</div>"; }).join("") + "</div>";
+      });
+      h += "</div>";
     });
     var ctx = all.length - key.length;
     box.innerHTML = h + "</div>" + (ctx ? "<div class='znn'>+ " + ctx + " معلومة سياق (بريميوم/ديسكاونت، جلسات…) مش محسوبة</div>" : "") + "</div>";
@@ -19252,7 +19688,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     ZN.hideGrp = ZN.last || null; try { dr.rev++; drRender(); } catch (e) {}
     if (!E) return;
     if (!ZN.mod) {
-      ZN.mod = { prev: znEngOff(), ly: k === "ict" ? JSON.parse(JSON.stringify(layerOn)) : null, a: { i0: C.i0, i1: C.i1 } };
+      ZN.mod = { prev: znEngOff(), ly: k === "ict" ? JSON.parse(JSON.stringify(layerOn)) : null, a: { i0: C.i0, i1: C.i1 }, sim: C.simple };
       try { E[1](true); } catch (e) {}
       try { var pk = { ict: "ict", msnr: "ms", classic: "cl", elliott: "ew", harmonic: "hm", ap: "ap", vp: "vp" }[k]; if (pk) { fpOpen[pk] = false; syncPanels(); } } catch (e) {}
     }
@@ -19275,7 +19711,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       if (M.ly) Object.keys(M.ly).forEach(function (q) { layerOn[q] = M.ly[q]; });
       try { if (ZN_ENG[ZN.k] && M.prev.indexOf(ZN.k) < 0) ZN_ENG[ZN.k][1](false); } catch (e) {}
       M.prev.forEach(function (q) { try { ZN_ENG[q][1](true); } catch (e) {} });
-      if (C) { C.simple = true; C.i0 = M.a.i0; C.i1 = M.a.i1; C.full = true; }
+      if (C) { C.simple = M.sim !== false; C.i0 = M.a.i0; C.i1 = M.a.i1; C.full = M.sim !== false ? true : C.i1 >= bars.length - 2; }
     }
     if (C) { C.ev = []; C.focus = null; C.noMk = true; }
     ovForce = true; try { ewDirtyNow(); } catch (e) {}
@@ -19365,6 +19801,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     if (anyHa && HA_BY[d.tool]) { $("dr-hm").setAttribute("aria-pressed", String(!!d.st.mi)); $("dr-h2").setAttribute("aria-pressed", String(d.st.h2 != null ? !!d.st.h2 : HA_BY[d.tool].d)); $("dr-hb").setAttribute("aria-pressed", String(d.st.br == null ? true : !!d.st.br)); }
     var ed = $("dr-ed"); if (ed) ed.hidden = !(d.tool === "fib" || d.tool === "fibext" || d.tool === "long" || d.tool === "short" || d.tool === "gannsqf" || HA_BY[d.tool]);
     var ab = $("dr-al"); if (ab) { ab.hidden = !dalKind(d); ab.setAttribute("aria-pressed", String(!!(d.al && d.al.on))); }
+    var lkb = $("dr-lk"); if (lkb) { var lkAll = drSelIds().every(function (id) { var x = drGet(id); return !x || x.lk; }); lkb.setAttribute("aria-pressed", String(lkAll)); lkb.textContent = lkAll ? "🔒" : "🔓"; }
   }
   (function buildStyle() {
     var h = "<button type=\"button\" id=\"dr-min\" class=\"drb\" aria-label=\"تصغير\" title=\"تصغير لدايرة (اسحبها لأي مكان)\">–</button><button type=\"button\" id=\"dr-csel\" class=\"drb\" title=\"اللون\" aria-label=\"اللون\"><i></i></button><div id=\"drcpop\" hidden><button type=\"button\" class=\"drc2x\" data-c2=\"\" title=\"لون واحد\">∅</button><button type=\"button\" class=\"drc2x\" data-c2=\"auto\" title=\"تلقائي (اللون اللي جنبه)\">◐</button>" + DR_COLORS.map(function (c) { return "<button type=\"button\" class=\"drc\" data-c=\"" + c + "\" style=\"--c:" + c + "\" aria-label=\"لون\"></button>"; }).join("") + "</div>";
@@ -19390,6 +19827,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       "<button type=\"button\" id=\"dr-ed\" class=\"drb\" aria-label=\"تعديل المستويات والأرقام\" title=\"تعديل المستويات والأرقام\">⚙</button>" +
 "<button type=\"button\" id=\"dr-al\" class=\"drb\" aria-label=\"تنبيه\" title=\"تنبيه على هذا العنصر\">🔔</button>" +
       "<button type=\"button\" id=\"dr-def\" class=\"drb\" aria-label=\"حفظ كافتراضي لهذه الأداة\" title=\"حفظ هذا التنسيق كافتراضي لهذه الأداة\">★</button>" +
+      "<button type=\"button\" id=\"dr-lk\" class=\"drb\" aria-pressed=\"false\" aria-label=\"قفل\" title=\"قفل الرسمة (متتحركش) · لو محدد كذا رسمة بيقفلهم كلهم\">🔒</button>" +
       "<button type=\"button\" id=\"dr-dup\" class=\"drb\" aria-label=\"نسخ\">⧉</button>" +
       "<button type=\"button\" id=\"dr-del\" class=\"drb\" aria-label=\"حذف\">🗑</button>";
     drSt.innerHTML = h;
@@ -19642,7 +20080,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       var dS0 = drGet(dr.sel), src0 = dS0 && dS0.tool === k ? dS0.st : drNewSt(k), L0 = (dr.tpls = dr.tpls || {})[k] = (dr.tpls[k] || []);
       uiPrompt("اسم القالب (" + ((DR_DEF[k] || {}).n || k) + ")", "قالب " + (L0.length + 1), function (nm0) {
         if (nm0 == null) return; nm0 = String(nm0).trim().slice(0, 30) || ("قالب " + (L0.length + 1));
-        var sv0 = JSON.parse(JSON.stringify(src0)); delete sv0.txt; L0.push({ name: nm0, st: sv0 }); drSave();
+        var sv0 = JSON.parse(JSON.stringify(src0)); L0.push({ name: nm0, st: sv0 }); drSave();
         try { drQuiet("✓ اتحفظ «" + nm0 + "»"); } catch (e) {}
         if (drW.open && drW.tool === k) drWSwap(btn, function () { drWTpls(k); });
       });
@@ -19650,9 +20088,9 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     }
     if (p === "tpl" || p === "tfac") {
       var t = p === "tpl" ? ((dr.tpls || {})[k] || [])[+v] : null; if (p === "tpl" && !t) return;
-      if (t) { var c0 = JSON.parse(JSON.stringify(t.st)); delete c0.txt; drTd(k).st = c0; } else delete drTd(k).st;
+      if (t) { var c0 = JSON.parse(JSON.stringify(t.st)), tx0 = { txt: c0.txt, lbl: c0.lbl }; delete c0.txt; delete c0.lbl; drTd(k).st = c0; if (tx0.txt || tx0.lbl) drTd(k).tplTx = tx0; else delete drTd(k).tplTx; } else { delete drTd(k).st; delete drTd(k).tplTx; }
       drSave();
-      try { var dS = drGet(dr.sel); if (dS && dS.tool === k) { drPush(); var keep = { txt: dS.st.txt }; dS.st = Object.assign({}, t ? t.st : drNewSt(k)); if (keep.txt != null) dS.st.txt = keep.txt; drChanged(); } } catch (e) {}
+      try { var dS = drGet(dr.sel); if (dS && dS.tool === k) { drPush(); var keep = { txt: dS.st.txt, lbl: dS.st.lbl }; dS.st = Object.assign({}, t ? JSON.parse(JSON.stringify(t.st)) : drNewSt(k)); if (!(dS.st.txt || dS.st.lbl)) { if (keep.txt != null) dS.st.txt = keep.txt; if (keep.lbl != null) dS.st.lbl = keep.lbl; } drChanged(); } } catch (e) {}
       try { drQuiet(t ? "✓ «" + (t.name || "") + "»" : "↺ الشكل الأصلي"); } catch (e) {}
       var ct2 = drFBub.querySelector(".dwt"); if (ct2) ct2.style.color = drNewSt(k).c || "#fff";
       try { btn.animate([{ transform: btn.style.transform }, { transform: btn.style.transform + " scale(1.15)" }, { transform: btn.style.transform }], { duration: 200 }); } catch (e) {}
@@ -19840,16 +20278,23 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       try { drQuiet(fv ? "━ خط الاتجاه هيترسم مستقيم (زاوية صفر)" : "خط الاتجاه رجع يترسم بالميل العادي"); } catch (e) {}
       return;
     }
+    if (t.id === "dr-lk") {
+      var idsL = drSelIds().filter(function (id) { return drGet(id); }); if (!idsL.length) return;
+      var allL = idsL.every(function (id) { return drGet(id).lk; });
+      drPush(); idsL.forEach(function (id) { var x = drGet(id); if (allL) delete x.lk; else x.lk = 1; }); drChanged(); drSyncUI();
+      try { drQuiet(allL ? "🔓 اتفتح القفل" + (idsL.length > 1 ? " عن " + idsL.length + " رسمة" : "") : "🔒 اتقفل" + (idsL.length > 1 ? "ت " + idsL.length + " رسمة" : "ت الرسمة") + " · مش هتتحرك"); } catch (e) {}
+      return;
+    }
     if (t.id === "dr-del") drDelSel();
     else if (t.id === "dr-def") {
       var dd0 = drGet(dr.sel); if (!dd0) return;
-      var sv0 = JSON.parse(JSON.stringify(dd0.st)); delete sv0.txt;
-      dr.toolDef[dd0.tool] = Object.assign({}, dr.toolDef[dd0.tool] || {}, { c: dd0.st.c, w: dd0.st.w, d: dd0.st.d, f: dd0.st.f, st: sv0 });
+      var sv0 = JSON.parse(JSON.stringify(dd0.st)); delete sv0.txt; delete sv0.lbl;
+      dr.toolDef[dd0.tool] = Object.assign({}, dr.toolDef[dd0.tool] || {}, { c: dd0.st.c, w: dd0.st.w, d: dd0.st.d, f: dd0.st.f, st: sv0, tplTx: undefined });
       drSave(); drQuiet("تم حفظ التنسيق كافتراضي لأداة " + (DR_DEF[dd0.tool] ? DR_DEF[dd0.tool].n : ""));
     } else if (t.id === "dr-dup") {
       var d = drGet(dr.sel); if (!d) return;
       drPush();
-      var n = JSON.parse(JSON.stringify(d)); n.id = dr.nid++;
+      var n = JSON.parse(JSON.stringify(d)); n.id = dr.nid++; delete n.lk;
       n.pts.forEach(function (p) { p.p -= (p.p * 0.0008); p.t += drDur(p.t); });
       dr.list.push(n); dr.sel = n.id; drChanged();
     } else if (t.id === "dr-lb") { var dL = drGet(dr.sel); if (dL) drTextEdit(dL, false, "lbl");
@@ -21790,14 +22235,23 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     var d = SYMS[key]; if (!d || d.cap) return null;
     var pin = SRV_PIN[key];
     if (pin && /^m[01]$/.test(pin.s)) return { kind: "m", slot: pin.s === "m1" ? 1 : 0, name: pin.n };
+    if ((pin && pin.s === "ct" && pin.id) || d.ct) return ctCfgOk() ? { kind: "ct", id: pin && pin.s === "ct" ? pin.id : d.ct.id, name: pin && pin.s === "ct" ? pin.n : d.ct.n } : null;
     if (d.bnx || (d.sp && !d.dv)) return { kind: "bn", sym: String(d.sp || d.bf).toUpperCase() };
     if (d.dv) return { kind: "dv", code: d.dv };
     if (d.ms) return { kind: "m", slot: 0, name: d.ms };
     for (var k = 0; k < 2; k++) { if (!metaSlotOK(k)) continue; var nm = qtMetaName(k, key); if (nm) return { kind: "m", slot: k, name: nm }; }
     return null;
   }
-  function qtId(sp) { return !sp ? "" : sp.kind === "dv" ? "dv:" + sp.code : sp.kind === "bn" ? "bn:" + sp.sym : "m" + sp.slot + ":" + sp.name; }
+  function qtId(sp) { return !sp ? "" : sp.kind === "dv" ? "dv:" + sp.code : sp.kind === "bn" ? "bn:" + sp.sym : sp.kind === "ct" ? "ct:" + ((ctCfgRead() || {}).acct || "") + ":" + sp.id : "m" + sp.slot + ":" + sp.name; }
   function qtFetch(sp) {
+    if (sp.kind === "ct") {   // «سيرفر 4»: its own daily candles (through the one shared connection and its request limit)
+      var Hq = ctHub();
+      return Hq.spec(sp.id).catch(function () { return { digits: 5 }; }).then(function (s) {
+        return Hq.bars({ symbolId: sp.id, period: 12, fromTimestamp: Date.now() - 40 * 86400000, toTimestamp: Date.now() + 60000, count: 22 }).then(function (r) {
+          return (r.trendbar || []).map(function (tb) { var b = ctBar(tb, s.digits); return { o: b.open, h: b.high, l: b.low, c: b.close, t: b.time }; }).sort(function (a, b) { return a.t - b.t; });
+        });
+      });
+    }
     if (sp.kind === "dv") return dvReq({ ticks_history: sp.code, style: "candles", granularity: 86400, end: "latest", count: 22 }, 15000).then(function (m) { return (m.candles || []).map(function (x) { return { o: +x.open, h: +x.high, l: +x.low, c: +x.close }; }); });
     if (sp.kind === "bn") {
       var i = 0;
@@ -21820,7 +22274,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
   }
   function qtPump() {
     var now = Date.now(), sd = document.getElementById("symd"), wl = document.getElementById("wlp"), seen = (sd && !sd.hidden) || (wl && !wl.hidden);
-    if (!seen) QT.q = QT.q.filter(function (x) { return x.sp.kind !== "m"; });   // nobody looking at the list: server prices not needed
+    if (!seen) QT.q = QT.q.filter(function (x) { return x.sp.kind !== "m" && x.sp.kind !== "ct"; });   // nobody looking at the list: server prices not needed
     if (QT.hold && now < QT.hold) QT.q = QT.q.filter(function (x) { return x.sp.kind !== "m"; });
     while (QT.busy < 3 && QT.q.length) {
       var ix = -1;
@@ -21883,14 +22337,16 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
   function symDecorate(d) {
     if (!d) return;
     if (!QT_IO && "IntersectionObserver" in window) QT_IO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && e.target.__qsp) qtNeed(e.target.__qsp); }); }, { root: null, rootMargin: "120px" });
-    d.querySelectorAll("#symlist button[data-s], #symlist button[data-ms], #symlist button[data-dv], #symlist button[data-bn], #symlist button[data-dx]").forEach(function (b) {
+    d.querySelectorAll("#symlist button[data-s], #symlist button[data-ms], #symlist button[data-dv], #symlist button[data-bn], #symlist button[data-dx], #symlist button[data-cts]").forEach(function (b) {
       if (b.__dec) return; b.__dec = 1; b.classList.add("qrow");
       var sp = null, lab = "", cat = "ot", dec = 2;
       if (b.dataset.s) { var k = b.dataset.s, dd = SYMS[k] || {}; lab = dd.t || k; cat = qtCatOf(k); dec = dd.dec != null ? dd.dec : 2; sp = b.dataset.pn === "d" && dd.dv ? { kind: "dv", code: dd.dv } : qtSpecOf(k); }
       else if (b.dataset.ms) { lab = b.querySelector("b") ? b.querySelector("b").textContent : b.dataset.ms; cat = b.dataset.c || "ot"; dec = metaGuess(b.dataset.ms); sp = { kind: "m", slot: +b.dataset.sl, name: b.dataset.ms }; }
       else if (b.dataset.dv) { lab = b.querySelector("b") ? b.querySelector("b").textContent : b.dataset.dv; cat = /cry/i.test(b.dataset.dv) ? "cr" : qtCatOf(lab); sp = { kind: "dv", code: b.dataset.dv }; dec = /JPY/.test(lab) ? 3 : /USD|EUR|GBP/.test(lab) && lab.replace(/[^A-Z]/g, "").length === 6 ? 5 : 2; }
       else if (b.dataset.bn) { lab = b.dataset.bn.replace(/USDT$/, ""); cat = "cr"; }
+      else if (b.dataset.cts) { lab = b.querySelector("b") ? b.querySelector("b").textContent : ""; cat = b.dataset.c || qtCatOf(lab); var csp = null; try { csp = ctHub().info[((ctCfgRead() || {}).acct || "") + ":" + b.dataset.cts]; } catch (e) {} dec = csp ? csp.digits : /JPY/.test(lab) ? 3 : /^[A-Z]{6}$/.test(lab) ? 5 : 2; sp = { kind: "ct", id: +b.dataset.cts, name: lab }; }
       else if (b.dataset.dx) { var dxp = b.dataset.dx.split("|"), dxr = null; lab = dxp[1]; cat = dxp[0] === "c" ? "cr" : dxp[0] === "s" ? (dxp[2] === "eu" ? "eu" : dxp[2] === "et" ? "et" : "nas") : dxp[0] === "f" ? "ag" : "mt"; try { dxr = dxResolve(b.dataset.dx); } catch (e) {} if (dxr) { dec = metaGuess(dxr[0]); sp = { kind: "m", slot: dxr[1], name: dxr[0] }; } }
+      if (!b.dataset.s && !b.querySelector(".wlst")) { var rid0 = wlRowId(b), on0 = rid0 && WL.list.some(function (k) { return WL.srv[k] && WL.srv[k].r === rid0; }); b.insertAdjacentHTML("beforeend", "<i class='wlst" + (on0 ? " on" : "") + "' data-wsx='1' title='ضيف لقائمتي'>" + (on0 ? "★" : "☆") + "</i>"); }
       b.insertAdjacentHTML("afterbegin", qtBadge(lab, cat));
       if (sp) {
         var id = qtId(sp), st = b.querySelector(".wlst"), h = "<span class='qpx' data-q='" + mesc(id) + "' data-dec='" + dec + "'>" + qtHtml(id, dec) + "</span>";
@@ -21899,13 +22355,28 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       }
     });
   }
+  function wlRowId(b) { var x = b.dataset; return x.cts ? "cts:" + x.cts : x.ms ? "ms:" + x.sl + ":" + x.ms : x.dx ? "dx:" + x.dx : x.dv ? "dv:" + x.dv : x.bn ? "bn:" + x.bn : ""; }
+  function wlPaneOf(b) { var p = b.closest(".srvpane"); return b.dataset.bn ? "c" : b.dataset.cts ? "c4" : b.dataset.ms ? "m" + b.dataset.sl : p ? p.dataset.pane : srvCodeNow(); }
   /* ---------- «قائمتي»: the user's own watchlist — one tap to a pair (switched in place), the frames under it, the last price seen ---------- */
   var WL = { list: null, px: {}, on: false };
   try { WL.list = JSON.parse(localStorage.getItem("gold-wl") || "null"); } catch (e) {}
   if (!Array.isArray(WL.list)) WL.list = ["XAUUSD", "EURUSD", "GBPUSD", "USDJPY", "NAS100", "US30", "BTCUSD", "BTCD"];
   try { WL.px = JSON.parse(localStorage.getItem("gold-wl-px") || "{}") || {}; } catch (e) {}
   try { WL.on = localStorage.getItem("gold-wl-on") === "1"; } catch (e) {}
-  function wlSave() { try { localStorage.setItem("gold-wl", JSON.stringify(WL.list)); } catch (e) {} }
+  WL.srv = {}; try { WL.srv = JSON.parse(localStorage.getItem("gold-wl-srv") || "{}") || {}; } catch (e) {}
+  function wlSave() { try { localStorage.setItem("gold-wl", JSON.stringify(WL.list)); localStorage.setItem("gold-wl-srv", JSON.stringify(WL.srv)); } catch (e) {} }
+  var WL_SV = { d: "س1", m0: "س2", m1: "س3", c4: "س4", c: "كريبتو" };
+  function srvCodeNow() { if (!SYM) return ""; if (SYM.cap || SYM.bnx || SRC.id === "bfut" || SRC.id === "binance" || SRC.id === "cap") return "c"; if (SRC.id === "ct") return "c4"; if (SRC.id === "meta") return META.slot ? "m1" : "m0"; return SRC.id === "deriv" ? "d" : ""; }
+  function wlSrvOf(k) { var o = WL.srv && WL.srv[k]; if (o && o.sv && o.sv !== "c") return o.sv; var p = SRV_PIN[k]; return p ? (p.s === "ct" ? "c4" : p.s) : ""; }
+  function wlInfo(k, sv, rid) { return { sv: sv || "", pin: SRV_PIN[k] ? JSON.parse(JSON.stringify(SRV_PIN[k])) : null, r: rid || "" }; }
+  function wlGo(k) {   // a pair of the list opens on the server it was added from
+    var o = WL.srv[k], ch = false;
+    if (o && o.sv === "d" && SRV_PIN[k]) { delete SRV_PIN[k]; ch = true; }
+    else if (o && o.pin && (!SRV_PIN[k] || SRV_PIN[k].s !== o.pin.s)) { SRV_PIN[k] = JSON.parse(JSON.stringify(o.pin)); ch = true; }
+    if (ch) pinSave();
+    var cur = multiOn() && paneS && paneS.sym ? paneS.sym : SYMID;
+    symGo(k, ch && k === cur);
+  }
   var wlPxT = 0;
   function wlPx(p, ch) {   // the price of the pair on screen, kept for the list
     if (!SYMID || !isFinite(p)) return;
@@ -21913,7 +22384,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     clearTimeout(wlPxT); wlPxT = setTimeout(function () { try { localStorage.setItem("gold-wl-px", JSON.stringify(WL.px)); } catch (e) {} if (WL.on) wlRender(); }, 1500);
   }
   function wlHas(k) { return WL.list.indexOf(k) >= 0; }
-  function wlToggle(k) { var i = WL.list.indexOf(k); if (i >= 0) WL.list.splice(i, 1); else WL.list.push(k); wlSave(); wlRender(); return i < 0; }
+  function wlToggle(k, info) { var i = WL.list.indexOf(k); if (i >= 0) { WL.list.splice(i, 1); delete WL.srv[k]; } else { WL.list.push(k); WL.srv[k] = info || wlInfo(k, srvCodeNow()); } wlSave(); wlRender(); return i < 0; }
   function wlFmt(k, p) { var d = SYMS[k]; if (!d || !isFinite(p)) return ""; if (d.big && Math.abs(p) >= 1e9) { var u = Math.abs(p) >= 1e12 ? [1e12, "T"] : [1e9, "B"]; return (p / u[0]).toFixed(3) + u[1]; } return Number(p).toLocaleString("en-US", { minimumFractionDigits: d.dec, maximumFractionDigits: d.dec }); }
   function wlRender() {
     var P = $("wlp"); if (!P || P.hidden) return;
@@ -21926,7 +22397,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       if (k === cur && c && c.p && x.p != null) cp = (x.p - (c.p - c.ch)) / (c.p - c.ch) * 100;   // live: against yesterday's close
       var up = (cp || 0) >= 0;
       h += "<div class='wlr" + (k === cur ? " on" : "") + "' data-wl='" + k + "' draggable='true' data-wi='" + i + "'>" + qtBadge(d.t || k, qtCatOf(k)) +
-        "<span class='wln'><b dir='ltr'>" + mesc(d.t || k) + "</b><small>" + mesc(d.n || "") + "</small></span>" +
+        "<span class='wln'><b dir='ltr'>" + mesc(d.t || k) + (WL.srv[k] && WL_SV[WL.srv[k].sv] ? " <em class='wlsv'>" + WL_SV[WL.srv[k].sv] + "</em>" : "") + "</b><small>" + mesc(d.n || "") + "</small></span>" +
         "<span class='wlsp'>" + (c && c.sp ? qtSpark(c.sp, 46, 20, up) : "") + "</span>" +
         "<span class='wlv'><b dir='ltr'>" + (p != null ? wlFmt(k, p) : sp && !(c && c.err) ? "<i class='qsk'></i>" : "—") + "</b>" + (cp != null && isFinite(cp) ? "<span dir='ltr' class='qc " + (up ? "up" : "dn") + "'>" + (up ? "+" : "") + (+cp).toFixed(2) + "%</span>" : "") + "</span>" +
         "<button type='button' class='wlx' data-wx='" + k + "' title='شيل من القائمة' aria-label='شيل من القائمة'>✕</button></div>";
@@ -21959,7 +22430,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     var b = document.createElement("button"); b.className = "tvb"; b.id = "tv-wl"; b.type = "button"; b.title = "قائمتي (Watchlist)"; b.setAttribute("aria-pressed", "false");
     b.innerHTML = "<span style='font-size:15px'>☆</span><span>قائمتي</span>"; sb.insertAdjacentElement("afterend", b);
     var P = document.createElement("div"); P.id = "wlp"; P.hidden = true;
-    P.innerHTML = "<div class='wlh'><b>قائمتي <span class='wlcnt'></span></b><button type='button' data-wadd title='أضف زوج'>＋</button><button type='button' data-wclose title='إغلاق'>✕</button></div><div class='wltf'>" + ["1m", "5m", "15m", "30m", "1h", "4h", "1d", "1w"].map(function (k) { return "<button type='button' data-wtf='" + k + "'>" + (TV_LBL[k] || k) + "</button>"; }).join("") + "</div><div class='wlcols'><span>الرمز</span><span>آخر سعر · التغيير</span></div><div class='wll'></div><div class='wldet'></div><div class='wlhint'>اسحب عشان ترتّب · ⬆⬇ تتنقّل بالكيبورد</div>";
+    P.innerHTML = "<div class='wlh'><b>قائمتي <span class='wlcnt'></span></b><button type='button' data-wcur title='ضيف الزوج اللي على الشارت دلوقتي (بالسيرفر بتاعه)'>★</button><button type='button' data-wadd title='أضف زوج'>＋</button><button type='button' data-wclose title='إغلاق'>✕</button></div><div class='wltf'>" + ["1m", "5m", "15m", "30m", "1h", "4h", "1d", "1w"].map(function (k) { return "<button type='button' data-wtf='" + k + "'>" + (TV_LBL[k] || k) + "</button>"; }).join("") + "</div><div class='wlcols'><span>الرمز</span><span>آخر سعر · التغيير</span></div><div class='wll'></div><div class='wldet'></div><div class='wlhint'>اسحب عشان ترتّب · ⬆⬇ تتنقّل بالكيبورد</div>";
     document.body.appendChild(P);
     b.addEventListener("click", function (e) { e.stopPropagation(); wlShow(P.hidden); });
     var dragK = null;
@@ -21968,7 +22439,8 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       if (e.target.closest("[data-wclose]")) { wlShow(false); return; }
       if (e.target.closest("[data-wadd]")) { var sb2 = $("tv-sym"); if (sb2) sb2.click(); return; }
       var t = e.target.closest("[data-wtf]"); if (t) { if (multiOn()) { try { paneCmd("tf", t.dataset.wtf); } catch (e2) {} } else loadTF(t.dataset.wtf); setTimeout(wlRender, 200); return; }
-      var r = e.target.closest("[data-wl]"); if (r) { symGo(r.dataset.wl); setTimeout(wlRender, 300); }
+      if (e.target.closest("[data-wcur]")) { var kc = multiOn() && paneS && paneS.sym ? paneS.sym : SYMID; if (wlHas(kc)) { try { tvToast("موجود في قائمتي"); } catch (e3) {} return; } wlToggle(kc, wlInfo(kc, srvCodeNow())); try { tvToast("★ اتضاف لقائمتي: " + ((SYMS[kc] || {}).t || kc) + " · " + (srvLabel() || "")); } catch (e3) {} return; }
+      var r = e.target.closest("[data-wl]"); if (r) { wlGo(r.dataset.wl); setTimeout(wlRender, 300); }
     });
     P.addEventListener("dragstart", function (e) { var r = e.target.closest("[data-wl]"); if (r) { dragK = r.dataset.wl; try { e.dataTransfer.setData("text/plain", dragK); } catch (x) {} } });
     P.addEventListener("dragover", function (e) { if (dragK) e.preventDefault(); });
@@ -21978,7 +22450,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       var ae = document.activeElement; if (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) || ae && ae.isContentEditable) return;
       var L = WL.list.filter(function (k) { return SYMS[k]; }); if (!L.length) return;
       var cur = multiOn() && paneS && paneS.sym ? paneS.sym : SYMID, i = L.indexOf(cur), n = (i < 0 ? 0 : i + (e.key === "ArrowDown" ? 1 : -1) + L.length) % L.length;
-      e.preventDefault(); symGo(L[n]); setTimeout(wlRender, 300);
+      e.preventDefault(); wlGo(L[n]); setTimeout(wlRender, 300);
     });
     window.addEventListener("gold-sym", function () { setTimeout(wlRender, 50); });
     window.addEventListener("resize", function () { document.body.classList.toggle("wlon", WL.on && window.innerWidth >= 900); });
@@ -22004,7 +22476,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     var s = paneS;
     document.querySelectorAll(".tf").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.k === s.tf)); });
     tvAfter(s.tf); tvTypeUI(s.type);
-    if (s.sym) { try { $("tv-symt").textContent = SYMS[s.sym] && (SYMS[s.sym].cap || SYMS[s.sym].ms || /^M_/.test(s.sym)) ? SYMS[s.sym].t : s.sym; $("tv-sym").title = SYMS[s.sym] ? SYMS[s.sym].n : s.sym; } catch (e) {} }
+    if (s.sym) { try { $("tv-symt").textContent = SYMS[s.sym] && (SYMS[s.sym].cap || SYMS[s.sym].ms || SYMS[s.sym].ct || /^M_/.test(s.sym)) ? SYMS[s.sym].t : s.sym; $("tv-sym").title = SYMS[s.sym] ? SYMS[s.sym].n : s.sym; } catch (e) {} }
     ["t-ict", "t-ms", "t-hm", "t-ew", "t-cl", "t-vp", "t-ap"].forEach(function (id) { $(id).setAttribute("aria-pressed", String(s.ind.indexOf(id) >= 0)); });
     $("t-rp").setAttribute("aria-pressed", String(!!s.rp));
     tvLeftSync();
@@ -22815,7 +23287,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     return new Promise(function (resolve) {
       if (!SRC_HTML) { resolve({ rows: [], fail: cfg.failN || 1 }); return; }
       var f = document.createElement("iframe"), ent = { f: f, sym: sym, cfg: cfg };
-      f.name = "gold-scanw|" + sym + "|" + (++swN); f.setAttribute("aria-hidden", "true"); f.tabIndex = -1;
+      f.name = "gold-scanw|" + sym + "|" + (++swN) + "|" + wlSrvOf(sym); f.setAttribute("aria-hidden", "true"); f.tabIndex = -1;
       f.style.cssText = "position:fixed;left:-12000px;top:0;width:1100px;height:720px;border:0;visibility:hidden;pointer-events:none";
       ent.finish = function (res) { if (ent.dead) return; ent.dead = true; clearTimeout(ent.to); var ix = swList.indexOf(ent); if (ix >= 0) swList.splice(ix, 1); try { f.remove(); } catch (e) {} resolve(res); };
       ent.t0 = Date.now(); ent.to = setInterval(function () { if (Date.now() - (ent.last || ent.t0) > (ent.last ? (cfg.slow ? 60000 : 30000) : (cfg.slow ? 90000 : 50000))) ent.finish({ rows: [], fail: cfg.failN || 1, to: 1 }); }, 4000);
@@ -22852,6 +23324,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
   function srcHas(k) {
     var d = SYMS[k]; if (!d) return false;
     if (SRV_PIN[k] || d.ms || (d.shr && (metaSlotOK(0) || metaSlotOK(1)))) return true;   // broker-only pairs / shares: their own server
+    if (SRC.id === "ct") { var CL = ctHub().cached(); if (!CL) return true; var al4 = (d.ct ? [d.ct.n] : CT_ALIAS[k] || [k]).map(ctNorm); return CL.some(function (s) { return al4.indexOf(ctNorm(s.name)) >= 0; }); }
     if (SRC.id === "meta") {
       if (d.meta) return true;
       if (!META_NAMES.length) return true;
@@ -22864,8 +23337,11 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     return !!(d.bf || d.sp);
   }
   window.__srcHas = srcHas;
+  function scanMode() { var m = scan.mode; if (m !== "cur" && m !== "wl" && m !== "pick") { try { m = localStorage.getItem("gold-scan-mode"); } catch (e) {} } if (m !== "cur" && m !== "wl" && m !== "pick") m = (scan.syms || []).length > 1 ? "pick" : "cur"; return (scan.mode = m); }
+  function scanAvail(k) { return k === SYMID || !!(WL.srv && WL.srv[k] && WL.srv[k].sv && WL.srv[k].sv !== "c") || !!(SYMS[k] && (SYMS[k].bnx || SYMS[k].cap)) || srcHas(k); }
   function scanSyms() {
-    var sel = (scan.syms || []).filter(function (k) { return SYMS[k] && (k === SYMID || srcHas(k)); });
+    var md = scanMode(), wl = WL.list.filter(function (k) { return SYMS[k]; });
+    var sel = (md === "cur" ? [SYMID] : md === "wl" ? wl : (scan.syms || []).filter(function (k) { return k === SYMID || wl.indexOf(k) >= 0; })).filter(function (k) { return SYMS[k] && scanAvail(k); });
     if ((typeof rp !== "undefined" && rp.state === "on") || !sel.length) return [SYMID];
     return sel;
   }
@@ -22955,12 +23431,16 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
   }
   function scanSelRender() {
     var el = $("scan-sel"); if (!el) return;
-    var sel = scanSyms(), cnt = {}, ns = 0;
+    var sel = scanSyms(), cnt = {}, ns = 0, md = scanMode(), wl = WL.list.filter(function (k) { return SYMS[k]; });
     scan.rows.forEach(function (r) { var k = r.sym || SYMID; if (!cnt[k]) ns++; cnt[k] = (cnt[k] || 0) + 1; });
     scan._multi = sel.length > 1 || ns > 1;
     var h = "<span class='lbl'>الأزواج</span>";
-    Object.keys(SYMS).forEach(function (k) { var na = k !== SYMID && !srcHas(k); h += "<button type='button' class='scc scs" + (na ? " na" : "") + "'" + (na ? " disabled title='مش متاح على مصدر الأسعار الحالي'" : "") + " data-sy='" + k + "' aria-pressed='" + (sel.indexOf(k) >= 0) + "' style='--c:#7aa2ff'><i></i>" + SYMS[k].t + "</button>"; });
-    h += "<button type='button' class='scc scs' data-sy='__all' aria-pressed='" + (sel.length === Object.keys(SYMS).filter(function (q) { return q === SYMID || srcHas(q); }).length) + "'>🌐 كل السوق</button><button type='button' class='scc scs' data-sy='__cur' aria-pressed='" + (sel.length === 1 && sel[0] === SYMID) + "'>الحالي فقط</button><button type='button' class='scc scs' data-sy='__wl' aria-pressed='" + (sel.length > 1 && sel.length === WL.list.filter(function (q) { return SYMS[q]; }).length && sel.every(function (q) { return WL.list.indexOf(q) >= 0; })) + "'>⭐ قائمتي</button>";
+    h += "<button type='button' class='scc scs' data-sy='__cur' aria-pressed='" + (md === "cur") + "'>📍 الحالي فقط</button><button type='button' class='scc scs' data-sy='__wl' aria-pressed='" + (md === "wl") + "'>⭐ قائمتي <em>" + wl.length + "</em></button><button type='button' class='scc scs' data-sy='__pick' aria-pressed='" + (md === "pick") + "'>✍ اختار من قائمتي</button>";
+    if (md === "pick") {
+      h += "<span class='lbl' style='flex-basis:100%;margin-top:2px'>اختار</span>";
+      [SYMID].concat(wl.filter(function (k) { return k !== SYMID; })).forEach(function (k) { var na = !scanAvail(k); h += "<button type='button' class='scc scs" + (na ? " na" : "") + "'" + (na ? " disabled title='مش متاح على مصدر الأسعار الحالي'" : "") + " data-sy='" + k + "' aria-pressed='" + (sel.indexOf(k) >= 0) + "' style='--c:#7aa2ff'><i></i>" + SYMS[k].t + "</button>"; });
+      if (!wl.length) h += "<span class='hint'>قائمتي فاضية: ضيف أزواج بالنجمة ☆ من قائمة الأصول.</span>";
+    }
     h += "<span class='lbl' style='margin-inline-start:8px'>الفريمات</span>";
     [["fast", "سريع ⚡"], ["main", "الرئيسية"], ["all", "الكل"], ["scalp", "1د–15د"], ["intra", "30د–4س"], ["swing", "6س+"]].forEach(function (o) { h += "<button type='button' class='scc scs' data-fr='" + o[0] + "' aria-pressed='" + ((scan.fr || "all") === o[0]) + "'>" + o[1] + "</button>"; });
     if (ns > 1) {
@@ -23049,15 +23529,15 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
   }
   function dxResolve(spec) { var p = spec.split("|"); return p[0] === "c" ? null : dxFind(p[0], p[1], p[0] === "i" ? (DX_ALIAS[p[1]] || [p[1]]) : p[2]); }
   var DX_ALIAS = {};
-  function dxPick(spec, tries) {
+  function dxPick(spec, tries, noGo) {
     var p = spec.split("|");
-    if (p[0] === "c") { bnPick(p[1] + "USDT"); return; }
+    if (p[0] === "c") { bnPick(p[1] + "USDT", noGo); return; }
     var r = dxResolve(spec);
     if (!r) {
-      if (!dxLists().length && !(tries > 1)) { try { metaWarmLists(); tvToast("ثانية واحدة…"); } catch (e) {} setTimeout(function () { dxPick(spec, (tries || 0) + 1); }, 3500); return; }
+      if (!dxLists().length && !(tries > 1)) { try { metaWarmLists(); tvToast("ثانية واحدة…"); } catch (e) {} setTimeout(function () { dxPick(spec, (tries || 0) + 1, noGo); }, 3500); return; }
       try { tvToast("الأصل ده مش متاح دلوقتي", "bad"); } catch (e) {} return;
     }
-    srvPick(r[0], r[1], srvCat(String(r[0]).toUpperCase(), {})[0]);
+    srvPick(r[0], r[1], srvCat(String(r[0]).toUpperCase(), {})[0], noGo);
   }
   function dxRender(d) {   // the broker-only assets of «سيرفر 1», in their groups
     if (!d || d.__dx) return; d.__dx = 1;
@@ -23109,7 +23589,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       dxRender(d); dvTabsFix(d);
     });
   }
-  function dvPick(code) {
+  function dvPick(code, noGo) {
     var c = DV.codes || {}, v = c[code] || [code, "", "", 0], key = dvKeyOf(code);
     if (!key) {   // a Deriv asset we did not have: kept on this device so it is there after the reload
       key = "DV" + code.replace(/[^A-Za-z0-9]/g, "");
@@ -23117,7 +23597,9 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       var ex = {}; try { ex = JSON.parse(localStorage.getItem("gold-dv-extra") || "{}") || {}; } catch (e) {}
       ex[key] = { n: v[0], t: v[0], dv: code, dec: dec, wk: !/crypto|synthetic|derived/i.test(v[1]) && dvReal(code, v) };
       try { localStorage.setItem("gold-dv-extra", JSON.stringify(ex)); } catch (e) {}
+      if (!SYMS[key]) SYMS[key] = { n: ex[key].n, t: ex[key].t, dv: ex[key].dv, dec: ex[key].dec, pv: 1, wk: !!ex[key].wk, dvx: 1 };
     }
+    if (noGo) { noGo(key); return; }
     symGo(key);
   }
   function metaPickRender(d) {
@@ -23137,6 +23619,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
   function srvCur() {   // the tab of the pair on screen
     if (SYM.cap || SYM.bnx || SRC.id === "bfut" || SRC.id === "binance") return "c";
     if (SRC.id === "meta") return META.slot ? "m1" : "m0";
+    if (SRC.id === "ct") return "c4";
     return "d";
   }
   // stock exchanges as brokers write them after the ticker (IC Markets: AAPL.NAS, T.NYSE-24, ADS.ETR, ADEN.TO …)
@@ -23252,11 +23735,12 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     if (st && sec.__keep) st.scrollTop = keepTop; sec.__keep = false;
   }
   function srvShow(d, pk) {
-    var ok = { d: 1, c: 1, m0: metaSlotOK(0), m1: metaSlotOK(1) };
+    var ok = { d: 1, c: 1, m0: metaSlotOK(0), m1: metaSlotOK(1), c4: ctCfgOk() };
     if (!ok[pk]) pk = "d";
     d.querySelectorAll("[data-srv]").forEach(function (b) { b.hidden = !ok[b.dataset.srv]; b.setAttribute("aria-pressed", String(b.dataset.srv === pk)); });
     d.querySelectorAll(".srvpane").forEach(function (x) { x.hidden = x.dataset.pane !== pk; });
     if (pk === "m0" || pk === "m1") srvPaneRender(d, pk === "m1" ? 1 : 0);
+    if (pk === "c4") ctPaneRender(d);
     var pane = d.querySelector(".srvpane[data-pane='" + pk + "']");
     if (pane) {   // fresh view of that server: «الكل», every group visible
       pane.querySelectorAll("[data-tab]").forEach(function (x, i) { x.setAttribute("aria-pressed", String(i === 0)); });
@@ -23264,7 +23748,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     }
     var q = d.querySelector("#symq"); if (q && q.value) { q.dispatchEvent(new Event("input", { bubbles: true })); }
   }
-  function srvPick(name, k, cat) {   // a pair picked under «سيرفر 2/3»: that server's own candles for it
+  function srvPick(name, k, cat, noGo) {   // a pair picked under «سيرفر 2/3»: that server's own candles for it
     var u = String(name).toUpperCase(), b = shrBase(u), key = null, m;
     if ((cat === "us" || cat === "eu") && SHR_KNOWN && (m = shrMatch(u, cat)) && SHR_KNOWN[m[1]] && !/-24$/.test(u)) {
       var tk = m[1];
@@ -23277,6 +23761,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       try { var ex = JSON.parse(localStorage.getItem("gold-ms-extra") || "{}") || {}; ex[key] = SYMS[key]; localStorage.setItem("gold-ms-extra", JSON.stringify(ex)); } catch (e) {}
     }
     SRV_PIN[key] = { s: "m" + k, n: name }; pinSave();
+    if (noGo) { noGo(key); return; }
     var curS = multiOn() && paneS && paneS.sym ? paneS.sym : SYMID;
     try { metaLatestDo(); } catch (e) {}
     symGo(key, key === curS);
@@ -23345,14 +23830,16 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     BN.busy = true;
     bnFetchList(true).then(function (L) { BN.busy = false; paint(L); }, function () { BN.busy = false; });
   }
-  function bnPick(sym) {
+  function bnPick(sym, noGo) {
     var x = (BN.list || []).filter(function (r) { return r.symbol === sym; })[0], key = sym.replace(/[^A-Z0-9]/g, "");
     if (!(SYMS[key] && SYMS[key].bnx)) {
       var ex = {}; try { ex = JSON.parse(localStorage.getItem("gold-bn-extra") || "{}") || {}; } catch (e) {}
       var base = sym.replace(/USDT$/, "");
       ex[key] = { n: base + " · كريبتو", t: base + "/USDT", sp: sym.toLowerCase(), dec: x ? bnDec(x.lastPrice) : 2 };
       try { localStorage.setItem("gold-bn-extra", JSON.stringify(ex)); } catch (e) {}
+      if (!SYMS[key]) SYMS[key] = { n: ex[key].n, t: ex[key].t, sp: ex[key].sp, dec: ex[key].dec, pv: 1, wk: false, bnx: 1 };
     }
+    if (noGo) { noGo(key); return; }
     symGo(key);
   }
   // symbol picker
@@ -23368,7 +23855,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       DVX_G = dvx;
     } catch (e) {}
     var h = "<div class='card' role='dialog' aria-label='الرموز'><h3>اختر الأصل</h3>";
-    h += "<div class='srvtabs'>" + [["d", "سيرفر 1"], ["m0", "سيرفر 2"], ["m1", "سيرفر 3"], ["c", "كريبتو"]].map(function (t) { return "<button type='button' data-srv='" + t[0] + "' aria-pressed='false'>" + t[1] + "</button>"; }).join("") + "</div>";
+    h += "<div class='srvtabs'>" + [["d", "سيرفر 1"], ["m0", "سيرفر 2"], ["m1", "سيرفر 3"], ["c4", "سيرفر 4"], ["c", "كريبتو"]].map(function (t) { return "<button type='button' data-srv='" + t[0] + "' aria-pressed='false'>" + t[1] + "</button>"; }).join("") + "</div>";
     h += "<input id='symq' type='search' dir='ltr' autocomplete='off' spellcheck='false' placeholder='ابحث: EURUSD / ذهب / NAS / AAPL' style='width:100%;margin:8px 0'><div id='symlist' style='max-height:60vh;overflow:auto'>";
     GROUPS = GROUPS.concat([["den", "🛢 الطاقة والسلع", []], ["dcr", "🪙 الكريبتو", []], ["dnas", "🇺🇸 Nasdaq", []], ["dnyse", "🇺🇸 NYSE", []], ["det", "🧺 صناديق ETF", []], ["deu", "🇪🇺 أسهم أوروبية", []], ["dvol", "🌀 مؤشرات التقلب", []], ["dbc", "💥 بوم وكراش", []], ["dstp", "🪜 ستيب", []], ["djmp", "⚡ جامب", []], ["dbsk", "🧺 السلال", []], ["dsyn", "🎲 مؤشرات صناعية تانية", []]]);
     Object.keys(DVX_G || {}).forEach(function (k) { var g0 = DVX_G[k].__g; if (!SYMS[k] || !g0) return; for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i][0] === g0) { if (GROUPS[i][2].indexOf(k) < 0) GROUPS[i][2].push(k); return; } GROUPS[4][2].push(k); });
@@ -23384,7 +23871,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       });
       return o + (pk === "d" ? "<div id='dvsec'></div>" : "<div id='bnsec'></div>") + "</div>";
     }
-    h += paneHtml("d") + "<div class='srvpane' data-pane='m0' hidden><div id='msec0'></div></div><div class='srvpane' data-pane='m1' hidden><div id='msec1'></div></div>" + paneHtml("c");
+    h += paneHtml("d") + "<div class='srvpane' data-pane='m0' hidden><div id='msec0'></div></div><div class='srvpane' data-pane='m1' hidden><div id='msec1'></div></div><div class='srvpane' data-pane='c4' hidden><div id='ctpane'></div></div>" + paneHtml("c");
     d.innerHTML = h + "</div><div class='row'><button type='button' id='sym-close'>إغلاق</button></div></div>";
     document.body.appendChild(d);
     try {
@@ -23400,13 +23887,30 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     } catch (e) {}
     d.addEventListener("click", function (e) {
       if (e.target === d || e.target.id === "sym-close" || e.target.id === "sym-close2") { d.hidden = true; return; }
+  var sx0 = e.target.closest("[data-wsx]");
+      if (sx0) {   // the star of a pair of server 1 / 2 / 3 / 4 / crypto: the pair is made ready (as if picked) without leaving the chart, and kept with its server
+        e.stopPropagation(); var rb = sx0.closest("button"); if (!rb) return; var rid = wlRowId(rb), sv1 = wlPaneOf(rb);
+        var hadK = WL.list.filter(function (k) { return WL.srv[k] && WL.srv[k].r === rid; })[0];
+        var pin0 = JSON.stringify(SRV_PIN), curK = multiOn() && paneS && paneS.sym ? paneS.sym : SYMID;
+        var put = function (key) { var info1 = wlInfo(key, sv1, rid); if (key === curK) { SRV_PIN = JSON.parse(pin0); pinSave(); }   // the pair on screen keeps its server until it is opened from the list
+          if (wlHas(key) && (WL.srv[key] || {}).sv !== sv1) { WL.srv[key] = info1; wlSave(); wlRender(); sx0.textContent = "★"; sx0.classList.add("on"); try { tvToast("في قائمتي دلوقتي من " + (WL_SV[sv1] || "")); } catch (e2) {} return; }   // already listed from another server: it moves to this one
+          var on1 = wlHas(key) ? !wlToggle(key) : wlToggle(key, info1); sx0.textContent = on1 ? "★" : "☆"; sx0.classList.toggle("on", on1); try { tvToast(on1 ? "اتضاف لقائمتي (" + (WL_SV[sv1] || "") + ")" : "اتشال من قائمتي"); } catch (e2) {} };
+        if (hadK) { put(hadK); return; }
+        var x1 = rb.dataset;
+        if (x1.cts) ctPick(+x1.cts, put); else if (x1.ms) srvPick(x1.ms, +x1.sl, x1.c, put); else if (x1.dx) dxPick(x1.dx, 0, put); else if (x1.dv) dvPick(x1.dv, put); else if (x1.bn) bnPick(x1.bn, put);
+        return;
+      }
   var st0 = e.target.closest("[data-wst]");
-      if (st0) { e.stopPropagation(); var added = wlToggle(st0.dataset.wst); st0.textContent = added ? "★" : "☆"; st0.classList.toggle("on", added); try { tvToast(added ? "اتضاف لقائمتي" : "اتشال من قائمتي"); } catch (e2) {} return; }
+      if (st0) { e.stopPropagation(); var pn0 = st0.closest(".srvpane"), added = wlToggle(st0.dataset.wst, wlInfo(st0.dataset.wst, pn0 ? pn0.dataset.pane : srvCodeNow())); st0.textContent = added ? "★" : "☆"; st0.classList.toggle("on", added); try { tvToast(added ? "اتضاف لقائمتي" : "اتشال من قائمتي"); } catch (e2) {} return; }
       var tb0 = e.target.closest("[data-tab]");
       if (tb0) { var tv = tb0.dataset.tab; d.querySelectorAll("[data-tab]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === tb0)); }); d.querySelectorAll("#symlist .symgrid").forEach(function (g) { var show = (tv === "all" || g.id === "sg-" + tv) && g.children.length; g.style.display = show ? "" : "none"; if (g.previousElementSibling) g.previousElementSibling.style.display = show ? "" : "none"; }); return; }
       var sv = e.target.closest("[data-srv]"); if (sv) { srvShow(d, sv.dataset.srv); return; }
       var mtb = e.target.closest("[data-mtab]"); if (mtb) { var sc = d.querySelector("#msec" + mtb.dataset.sl); if (sc) { sc.__tab = mtb.dataset.mtab; sc.__exp = {}; var qi = d.querySelector("#symq"); if (qi) qi.value = ""; srvPaneRender(d, +mtb.dataset.sl, ""); var sl0 = d.querySelector("#symlist"); if (sl0) sl0.scrollTop = 0; } return; }
       var mor = e.target.closest("[data-more]"); if (mor) { var sc2 = d.querySelector("#msec" + mor.dataset.sl); if (sc2) { var ex = sc2.__exp || (sc2.__exp = {}); ex[mor.dataset.more] = (ex[mor.dataset.more] || (sc2.__tab === "all" ? 30 : 150)) + 300; sc2.__keep = true; srvPaneRender(d, +mor.dataset.sl); } return; }
+      var ctb = e.target.closest("[data-cts]"); if (ctb) { ctPick(+ctb.dataset.cts); return; }
+      var ctr = e.target.closest("[data-ctref]"); if (ctr) { var cs0 = d.querySelector("#ctpane"); if (cs0) { cs0.__err = null; cs0.innerHTML = "<div class='hint' style='margin-top:12px'>جاري تحديث رموز سيرفر 4…</div>"; } ctHub().symbols(true).then(function (l) { try { tvToast("تم تحديث " + l.length + " رمز"); } catch (e2) {} ctPaneRender(d); }, function (er) { if (cs0) cs0.__err = ctMsg(er); ctHub().syms = null; ctPaneRender(d); }); return; }
+      var ctt = e.target.closest("[data-cttab]"); if (ctt) { var cs1 = d.querySelector("#ctpane"); if (cs1) { cs1.__tab = ctt.dataset.cttab; cs1.__exp = {}; cs1.__q = ""; var qi1 = d.querySelector("#symq"); if (qi1) qi1.value = ""; ctPaneRender(d); } return; }
+      var ctm = e.target.closest("[data-ctmore]"); if (ctm) { var cs2 = d.querySelector("#ctpane"); if (cs2) { var ex2 = cs2.__exp || (cs2.__exp = {}); ex2[ctm.dataset.ctmore] = (ex2[ctm.dataset.ctmore] || (cs2.__tab === "all" ? 30 : 200)) + 300; ctPaneRender(d); } return; }
       var msb = e.target.closest("[data-ms]"); if (msb) { srvPick(msb.dataset.ms, +msb.dataset.sl, msb.dataset.c); return; }
       var mb = e.target.closest("[data-m]"); if (mb) { metaPick(mb.dataset.m); return; }
       var db = e.target.closest("[data-dv]"); if (db) { dvPick(db.dataset.dv); return; }
@@ -23426,6 +23930,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       if (e.target.id !== "symq") return;
       var pv = d.querySelector(".srvpane:not([hidden])");
       if (pv && /^m[01]$/.test(pv.dataset.pane)) { srvPaneRender(d, pv.dataset.pane === "m1" ? 1 : 0, e.target.value); return; }
+      if (pv && pv.dataset.pane === "c4") { ctPaneRender(d, e.target.value); return; }
       var q = e.target.value.trim().toUpperCase().replace(/[\/ ]/g, ""), AL = { GOLD: "XAU", "ذهب": "XAU", "الذهب": "XAU", SILVER: "XAG", "فضة": "XAG", "الفضة": "XAG", OIL: "OIL", "نفط": "OIL", "بترول": "OIL", BITCOIN: "BTC", "بيتكوين": "BTC", NASDAQ: "NAS", "ناسداك": "NAS", DOW: "US30", SP500: "US500", DAX: "GER", "يورو": "EUR", "دولار": "USD", "ين": "JPY", "باوند": "GBP" }, q2 = AL[q] || null;
       d.querySelectorAll("#symlist [data-s], #symlist [data-dv], #symlist [data-bn], #symlist [data-ms], #dvlist [data-dv], #bnlist [data-bn]").forEach(function (b) { var tx = (b.querySelector("b") ? b.querySelector("b").textContent + " " : "") + (b.querySelector("small") ? b.querySelector("small").textContent : "") + " " + (b.dataset.s || b.dataset.dv || b.dataset.bn || b.dataset.ms || ""); tx = tx.toUpperCase().replace(/[\/ ]/g, ""); b.style.display = q && tx.indexOf(q) < 0 && !(q2 && tx.indexOf(q2) >= 0) ? "none" : ""; });
       d.querySelectorAll("#symlist .symgrid, #dvlist .symgrid, #bnlist .symgrid").forEach(function (g) {
@@ -23435,7 +23940,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     });
     var tb = document.getElementById("tv-sym");
     if (tb) { tb.title = SYM.n; tb.addEventListener("click", function () { d.hidden = false; metaPickRender(d); bnRender(d); srvShow(d, srvCur()); try { metaWarmLists(); } catch (e) {} }); }
-    var t1 = document.getElementById("tv-symt"); if (t1) t1.textContent = SYM.cap || SYM.ms || /^M_/.test(SYMID) ? SYM.t : SYMID;
+    var t1 = document.getElementById("tv-symt"); if (t1) t1.textContent = SYM.cap || SYM.ms || SYM.ct || /^M_/.test(SYMID) ? SYM.t : SYMID;
     var t2 = document.getElementById("lg-sym"); if (t2) t2.textContent = SYM.t;
     if (PANE) { var pt = document.createElement("div"); pt.className = "pnsym"; pt.textContent = SYM.t; pt.title = "اضغط على الشارت ده وبعدين اختار الزوج من فوق"; document.body.appendChild(pt); }
     document.title = SYM.n + " · شارت مباشر";
@@ -27392,7 +27897,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
       ev.stopPropagation();
       if (ev.target.closest("#scan-watch")) { window.wOpen(); return; }
       var sy = ev.target.closest("[data-sy]"), fr = ev.target.closest("[data-fr]"), sf = ev.target.closest("[data-sf]");
-      if (sy) { var ky = sy.dataset.sy; if (ky === "__all") { scan.syms = Object.keys(SYMS).filter(function (q) { return q === SYMID || srcHas(q); }); scan.fr = "fast"; try { localStorage.setItem("gold-scan-fr", "fast"); } catch (e) {} } else if (ky === "__cur") scan.syms = [SYMID]; else if (ky === "__wl") scan.syms = WL.list.filter(function (q) { return SYMS[q]; }); else { if (!scan.syms.length) scan.syms = [SYMID]; var ix0 = scan.syms.indexOf(ky); if (ix0 >= 0) scan.syms.splice(ix0, 1); else scan.syms.push(ky); } try { localStorage.setItem("gold-scan-syms", JSON.stringify(scan.syms)); } catch (e) {} scanRender(); return; }
+      if (sy) { var ky = sy.dataset.sy; if (ky === "__cur") { scan.mode = "cur"; scan.syms = [SYMID]; } else if (ky === "__wl") { scan.mode = "wl"; scan.syms = WL.list.filter(function (q) { return SYMS[q]; }); } else if (ky === "__pick") { if (scan.mode !== "pick") scan.syms = scanSyms().slice(); scan.mode = "pick"; } else { scan.mode = "pick"; if (!scan.syms.length) scan.syms = [SYMID]; var ix0 = scan.syms.indexOf(ky); if (ix0 >= 0) scan.syms.splice(ix0, 1); else scan.syms.push(ky); } try { localStorage.setItem("gold-scan-syms", JSON.stringify(scan.syms)); localStorage.setItem("gold-scan-mode", scan.mode || "cur"); } catch (e) {} scanRender(); return; }
       if (fr) { scan.fr = fr.dataset.fr; try { localStorage.setItem("gold-scan-fr", scan.fr); } catch (e) {} scanRender(); return; }
       if (sf) { scan.symF = sf.dataset.sf === "__all" || scan.symF === sf.dataset.sf ? null : sf.dataset.sf; scanRender(); return; }
       var go = ev.target.closest("#scan-go");
@@ -29075,7 +29580,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     }
     row("النطاق المرئي", sum.vis); row("اليوم", sum.day); row("أمس", sum.pday);
     if (!parts.length) parts.push("لا توجد بيانات حجم كافية");
-    parts.push("<small>" + (SRC.id === "deriv" ? "Deriv لا يرسل حجم تداول، لذلك الحجم هنا صفر." : SRC.id === "meta" ? "الحجم هنا عدد تيكات البروكر (MetaApi) وليس حجماً حقيقياً." : SRC.id === "oanda" ? "الحجم هنا عدد تيكات OANDA وليس حجماً حقيقياً." : "الحجم من بيانات Binance وليس حجم وسيط الأصل.") + "</small>");
+    parts.push("<small>" + (SRC.id === "deriv" ? "سيرفر 1 مش بيبعت حجم تداول، فالفوليوم بروفايل مش هيظهر هنا. اختار سيرفر 4 أو سيرفر 2 / 3." : SRC.id === "meta" || SRC.id === "ct" ? "الحجم هنا عدد تيكات البروكر (" + srvLabel() + ")، مش حجم عقود حقيقي." : SRC.id === "oanda" ? "الحجم هنا عدد تيكات، مش حجم عقود حقيقي." : "الحجم من بيانات كريبتو.") + "</small>");
     var html = parts.join("<br>");
     if (html !== vpSumHtml) { vpSumHtml = html; el.innerHTML = html; }
   }
@@ -29083,7 +29588,9 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
   function setVP(on) {
     vpOn = on;
     $("t-vp").setAttribute("aria-pressed", String(on));
+    if (on && !vpOpt.vpvr && !vpOpt.day && !vpOpt.week) { vpOpt.vpvr = true; vpOpt.poc = true; vpOpt.va = true; vpSave(); try { vpSyncChips(); } catch (e) {} }
     syncPanels();
+    if (on && bars.length && !bars.slice(-20).some(function (b) { return b.volume > 0; })) { try { tvToast("السيرفر ده مش بيبعت حجم تداول، فالفوليوم بروفايل مش هيظهر. اختار سيرفر 4 أو سيرفر 2 / 3", "bad"); } catch (e) {} }
     if (on) { startOverlay(); ovForce = true; }
   }
   $("t-vp").addEventListener("click", function () { setVP(!vpOn); });
@@ -32378,14 +32885,16 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     var SH = OF.delta ? Math.max(70, Math.min(110, Math.round(B * 0.2))) : 0, PB = B - SH;
     // ---- delta strip (from the candles' own taker-buy volume) ----
     if (OF.delta) {
-      var hasBv = bars.some(function (x, ix) { return ix > n - 6 && isFinite(x.bv); });
+      var bvOf = function (x) { if (isFinite(x.bv)) return x.bv; if (!(x.volume > 0)) return NaN; var rg = x.high - x.low; return x.volume * (rg > 0 ? (x.close - x.low) / rg : 0.5); };   // estimate: the close's place in the candle's range
+      var realBv = bars.some(function (x, ix) { return ix > n - 6 && isFinite(x.bv); }), hasBv = bars.some(function (x, ix) { return ix > n - 6 && isFinite(bvOf(x)); });
       cx.fillStyle = ofHex(bg, 0.86); cx.fillRect(0, PB, R, SH);
       cx.strokeStyle = dark ? "rgba(255,255,255,.12)" : "rgba(0,0,0,.12)"; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(0, PB + 0.5); cx.lineTo(R, PB + 0.5); cx.stroke();
       cx.font = "600 10px -apple-system, BlinkMacSystemFont, SF Pro Text, Inter, SF Arabic, Noto Sans Arabic, system-ui, sans-serif"; cx.textBaseline = "middle"; cx.textAlign = "left";
-      if (!hasBv) { cx.fillStyle = "#8f93a0"; cx.fillText("لا يتوفر حجم الشراء/البيع لهذا المصدر", 10, PB + SH / 2); }
+      if (!hasBv) { cx.fillStyle = "#8f93a0"; cx.fillText("السيرفر ده مش بيبعت حجم تداول — اختار سيرفر 4 أو سيرفر 2 / 3 أو كريبتو", 10, PB + SH / 2); }
       else {
         var dl = [], cv2 = [], run = 0, mx = 1, lo2 = 1e18, hi2 = -1e18, j;
-        for (j = 0; j < n; j++) { var dd = isFinite(bars[j].bv) ? 2 * bars[j].bv - bars[j].volume : 0; dl[j] = dd; run += dd; cv2[j] = run; }
+        for (j = 0; j < n; j++) { var bq = bvOf(bars[j]), dd = isFinite(bq) ? 2 * bq - bars[j].volume : 0; dl[j] = dd; run += dd; cv2[j] = run; }
+        if (!realBv) { cx.save(); cx.fillStyle = "#8f93a0"; cx.textAlign = "right"; cx.fillText("دلتا تقديرية (من شكل الشمعة وعدد التيكات)", R - 8, PB + 9); cx.restore(); }
         for (j = i0; j <= i1; j++) { mx = Math.max(mx, Math.abs(dl[j])); lo2 = Math.min(lo2, cv2[j]); hi2 = Math.max(hi2, cv2[j]); }
         var topH = SH * 0.5, midY = PB + topH + (SH - topH) / 2, hs = (SH - topH) / 2 - 4;
         var cvY = function (v) { return PB + 8 + (topH - 14) * (1 - (v - lo2) / ((hi2 - lo2) || 1)); };
@@ -32624,7 +33133,7 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     ofBuildBar(); var bar = $("ofbar"); bar.hidden = !on; if (on && bar._sync) bar._sync();
     if (on) {
       ofReset();
-      if (!ofOk()) { try { tvToast("الفوت برنت يحتاج مصدر Binance. الدلتا متاحة إن توفر حجم الشراء", "bad"); } catch (e) {} }
+      if (!ofOk()) { try { tvToast("الأرقام عند كل سعر (الفوت برنت) محتاجة الصفقات اللحظية، ودي متاحة على كريبتو بس. الدلتا تحت الشارت شغالة على السيرفر ده (تقديرية)", "bad"); } catch (e) {} }
       startOverlay(); ovForce = true;
     } else { ofQ = []; ovForce = true; }
   }
@@ -36161,14 +36670,6 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
     safe(function () { tvAfter(); tvLeftSync(); window.tvIndCount(); }, "tvAfter");
     document.addEventListener("click", function (ev) { if (!ev.target.closest(".tvl, #drmenu")) { var m = $("drmenu"); if (m && !m.hidden) m.hidden = true; } });
   }
-
-  // Keep the existing dashboard-to-Gold-Lab theme integration.
-  window.addEventListener("message", function (event) {
-    if (event.source !== window.parent || event.origin !== window.location.origin) return;
-    var message = event.data;
-    if (!message || message.type !== "trading-dashboard-theme") return;
-    if (message.theme === "dark" || message.theme === "light") tvTheme(message.theme, true);
-  });
 
   try { tvInit(); } catch (e) { try { (window.__errs || []).push({ t: Date.now(), m: "tvInit: " + String(e && e.message || e), at: "" }); } catch (x) {} }
   loadTF(tf);
@@ -41654,5 +42155,218 @@ notes.push("<b>" + ev.length + " حدث مهم</b> في المنطقة" + (ctx ?
 20261124,3631.4,3678.38,3546.53,3551.2,728649
 20261125,3551.2,3575.26,3526.43,3527.17,176404
 </script>
+
+<!-- EG-COT-INTEGRATION: isolated preview -->
+<script>
+(function () {
+  'use strict';
+  // Never initialize inside the scanner's chart panes or scanner workers.
+  if (/^gold-(pane|scanw)\|/.test(window.name || '')) return;
+  if (document.body.classList.contains('pane') || document.getElementById('eg-cot-launch')) return;
+  var anchor = document.getElementById('tv-strat2');
+  if (!anchor) return;
+  var url = 'https://the-final-cot-with-ai.vercel.app/';
+  var warmed = false;
+  function warmConnection() {
+    if (warmed) return;
+    warmed = true;
+    var link = document.createElement('link');
+    link.rel = 'preconnect'; link.href = new URL(url).origin;
+    document.head.appendChild(link);
+  }
+  // Only warm the network connection; never load the report in the background.
+  var dns = document.createElement('link'); dns.rel = 'dns-prefetch'; dns.href = new URL(url).origin; document.head.appendChild(dns);
+  var style = document.createElement('style');
+  style.id = 'eg-cot-integration-style';
+  style.textContent = `
+    #eg-cot-launch {white-space:nowrap; flex-shrink:0;}
+    #eg-cot-launch svg {width:18px;height:18px;}
+    #eg-cot-dialog {box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;color:var(--fg,#d1d4dc);background:var(--bg,#131722);overflow:hidden;}
+    #eg-cot-dialog[open] {display:block;}
+    body.eg-cot-active > .app.tv {visibility:hidden !important;}
+    #eg-cot-dialog::backdrop {background:var(--bg,#131722);}
+    #eg-cot-close {position:absolute;z-index:2;top:16px;left:3px;width:28px;height:28px;display:grid;place-items:center;padding:0;border:1px solid #64748b;border-radius:7px;background:#131b2c;color:#e2e8f0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.24);}
+    #eg-cot-close:hover,#eg-cot-close:focus-visible {background:#2962ff;color:#fff;outline:2px solid #93c5fd;outline-offset:1px;}
+    #eg-cot-close svg {width:19px;height:19px;display:block;}
+    #eg-cot-frame-host {position:absolute;inset:0;background:#0b1220;}
+    #eg-cot-frame-host iframe {display:block;width:100%;height:100%;border:0;background:#0b1220;color-scheme:dark;}
+    #eg-cot-loading {position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:#0b1220;color:#e2e8f0;pointer-events:none;}
+    #eg-cot-loading[hidden] {display:none;}
+    #eg-cot-loading > div {display:flex;align-items:center;flex-direction:column;gap:12px;text-align:center;padding:24px;font:14px system-ui,sans-serif;}
+    #eg-cot-loading strong {font-size:18px;letter-spacing:.2px;}
+    #eg-cot-loading span {color:#94a3b8;}
+    #eg-cot-loading i {display:block;width:28px;height:28px;border:2px solid #233655;border-top-color:#60a5fa;border-radius:50%;animation:eg-cot-spin .8s linear infinite;}
+    @keyframes eg-cot-spin {to {transform:rotate(360deg);}}
+    @media(prefers-reduced-motion:reduce) {#eg-cot-loading i {animation:none;}}
+  `;
+  document.head.appendChild(style);
+  var launch = document.createElement('button');
+  launch.type = 'button'; launch.id = 'eg-cot-launch'; launch.className = 'tvb mainonly';
+  launch.title = 'تقرير COT Data المتقدم بالذكاء الاصطناعي';
+  launch.setAttribute('aria-haspopup','dialog'); launch.setAttribute('aria-controls','eg-cot-dialog');
+  launch.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 3v17h17M8 16v-5m5 5V7m5 9V4"/></svg><span>COT Data AI</span>';
+  anchor.insertAdjacentElement('afterend',launch);
+  launch.addEventListener('pointerenter',warmConnection,{once:true,passive:true});
+  launch.addEventListener('pointerdown',warmConnection,{once:true,passive:true});
+  launch.addEventListener('focus',warmConnection,{once:true});
+  var dialog = document.createElement('dialog');
+  dialog.id = 'eg-cot-dialog'; dialog.setAttribute('aria-label','COT Data AI'); dialog.setAttribute('dir','rtl');
+  dialog.innerHTML = '<div id="eg-cot-frame-host"></div><div id="eg-cot-loading" role="status" aria-live="polite" hidden><div><i aria-hidden="true"></i><strong dir="ltr">COT Data AI</strong><span>جارٍ تحميل التقرير…</span></div></div><button type="button" id="eg-cot-close" title="العودة للشارت" aria-label="العودة للشارت" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>';
+  document.body.appendChild(dialog);
+  var host = dialog.querySelector('#eg-cot-frame-host');
+  var loading = dialog.querySelector('#eg-cot-loading');
+  var status = loading.querySelector('span');
+  var revealTimer = 0, slowTimer = 0, session = 0;
+  function restoreScannerView() { document.body.classList.remove("eg-cot-active"); }
+  function cleanup() {
+    ++session;
+    clearTimeout(revealTimer); clearTimeout(slowTimer);
+    restoreScannerView(); host.replaceChildren(); loading.hidden = true;
+  }
+  function closeReport() { cleanup(); if (dialog.open) dialog.close(); }
+  dialog.addEventListener('close',function(){if (!dialog.open) cleanup();});
+  dialog.addEventListener('cancel',function(ev){ev.preventDefault();closeReport();});
+  dialog.querySelector('#eg-cot-close').addEventListener('click',closeReport);
+  launch.addEventListener('click',function(ev){
+    ev.stopPropagation();
+    if (dialog.open) return;
+    if (typeof dialog.showModal !== 'function') { window.open(url,'_blank','noopener,noreferrer'); return; }
+    warmConnection();
+    loading.hidden = false;
+    status.textContent = 'جارٍ تحميل التقرير…';
+    try { dialog.showModal(); } catch (_) { loading.hidden = true; window.open(url,'_blank','noopener,noreferrer'); return; }
+    document.body.classList.add('eg-cot-active');
+    var current = ++session;
+    var frame = document.createElement('iframe');
+    frame.title = 'EG-Finance COT Data AI';
+    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-downloads');
+    frame.referrerPolicy = 'no-referrer';
+    frame.style.visibility = 'hidden';
+    frame.addEventListener('load',function(){
+      if (current !== session || !dialog.open || frame.parentNode !== host) return;
+      clearTimeout(slowTimer);
+      // The cross-origin load event is not proof that React/data is fully ready.
+      // Keep the dark cover for a short paint grace period, then expose the frame.
+      frame.style.visibility = 'visible';
+      clearTimeout(revealTimer);
+      revealTimer = setTimeout(function(){
+        if (current === session && dialog.open && frame.parentNode === host) loading.hidden = true;
+      },160);
+    });
+    slowTimer = setTimeout(function(){
+      if (current === session && dialog.open) status.textContent = 'الاتصال يستغرق وقتًا أطول من المعتاد…';
+    },10000);
+    frame.src = url;
+    host.appendChild(frame);
+  });
+})();
+</script>
+<!-- /EG-COT-INTEGRATION -->
+<!-- EG-ANALYSER-INTEGRATION: isolated preview -->
+<script>
+(function () {
+  'use strict';
+  // Never initialize inside the scanner's chart panes or scanner workers.
+  if (/^gold-(pane|scanw)\|/.test(window.name || '')) return;
+  if (document.body.classList.contains('pane') || document.getElementById('eg-analyser-launch')) return;
+  var anchor = document.getElementById('eg-cot-launch');
+  if (!anchor) return;
+  var url = 'https://egfinanceproanalyser.ai.studio/';
+  var warmed = false;
+  function warmConnection() {
+    if (warmed || !url) return;
+    warmed = true;
+    var link = document.createElement('link');
+    link.rel = 'preconnect'; link.href = new URL(url).origin;
+    document.head.appendChild(link);
+  }
+  // Only warm the network connection; never load the report in the background.
+  if (url) { var dns = document.createElement('link'); dns.rel = 'dns-prefetch'; dns.href = new URL(url).origin; document.head.appendChild(dns); }
+  var style = document.createElement('style');
+  style.id = 'eg-analyser-integration-style';
+  style.textContent = `
+    #eg-analyser-launch {white-space:nowrap; flex-shrink:0;}
+    #eg-analyser-launch svg {width:18px;height:18px;}
+    #eg-analyser-dialog {box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;color:var(--fg,#d1d4dc);background:var(--bg,#131722);overflow:hidden;}
+    #eg-analyser-dialog[open] {display:block;}
+    body.eg-analyser-active > .app.tv {visibility:hidden !important;}
+    #eg-analyser-dialog::backdrop {background:var(--bg,#131722);}
+    #eg-analyser-close {position:absolute;z-index:2;top:16px;left:3px;width:28px;height:28px;display:grid;place-items:center;padding:0;border:1px solid #64748b;border-radius:7px;background:#131b2c;color:#e2e8f0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.24);}
+    #eg-analyser-close:hover,#eg-analyser-close:focus-visible {background:#2962ff;color:#fff;outline:2px solid #93c5fd;outline-offset:1px;}
+    #eg-analyser-close svg {width:19px;height:19px;display:block;}
+    #eg-analyser-frame-host {position:absolute;inset:0;background:#0b1220;}
+    #eg-analyser-frame-host iframe {display:block;width:100%;height:100%;border:0;background:#0b1220;color-scheme:dark;}
+    #eg-analyser-loading {position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:#0b1220;color:#e2e8f0;pointer-events:none;}
+    #eg-analyser-loading[hidden] {display:none;}
+    #eg-analyser-loading > div {display:flex;align-items:center;flex-direction:column;gap:12px;text-align:center;padding:24px;font:14px system-ui,sans-serif;}
+    #eg-analyser-loading strong {font-size:18px;letter-spacing:.2px;}
+    #eg-analyser-loading span {color:#94a3b8;}
+    #eg-analyser-loading i {display:block;width:28px;height:28px;border:2px solid #233655;border-top-color:#60a5fa;border-radius:50%;animation:eg-analyser-spin .8s linear infinite;}
+    @keyframes eg-analyser-spin {to {transform:rotate(360deg);}}
+    @media(prefers-reduced-motion:reduce) {#eg-analyser-loading i {animation:none;}}
+  `;
+  document.head.appendChild(style);
+  var launch = document.createElement('button');
+  launch.type = 'button'; launch.id = 'eg-analyser-launch'; launch.className = 'tvb mainonly';
+  launch.title = 'EG-Finance Pro Analyser';
+  launch.setAttribute('aria-haspopup','dialog'); launch.setAttribute('aria-controls','eg-analyser-dialog');
+  launch.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v18h18M6 16l4-5 4 3 6-8M16 6h4v4"/></svg><span>Pro Analyser</span>';
+  anchor.insertAdjacentElement('afterend',launch);
+  launch.addEventListener('pointerenter',warmConnection,{once:true,passive:true});
+  launch.addEventListener('pointerdown',warmConnection,{once:true,passive:true});
+  launch.addEventListener('focus',warmConnection,{once:true});
+  var dialog = document.createElement('dialog');
+  dialog.id = 'eg-analyser-dialog'; dialog.setAttribute('aria-label','Pro Analyser'); dialog.setAttribute('dir','rtl');
+  dialog.innerHTML = '<div id="eg-analyser-frame-host"></div><div id="eg-analyser-loading" role="status" aria-live="polite" hidden><div><i aria-hidden="true"></i><strong dir="ltr">Pro Analyser</strong><span>جارٍ تحميل Pro Analyser…</span></div></div><button type="button" id="eg-analyser-close" title="العودة للشارت" aria-label="العودة للشارت" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>';
+  document.body.appendChild(dialog);
+  var host = dialog.querySelector('#eg-analyser-frame-host');
+  var loading = dialog.querySelector('#eg-analyser-loading');
+  var status = loading.querySelector('span');
+  var revealTimer = 0, slowTimer = 0, session = 0;
+  function restoreScannerView() { document.body.classList.remove("eg-analyser-active"); }
+  function cleanup() {
+    ++session;
+    clearTimeout(revealTimer); clearTimeout(slowTimer);
+    restoreScannerView(); host.replaceChildren(); loading.hidden = true;
+  }
+  function closeAnalyser() { cleanup(); if (dialog.open) dialog.close(); }
+  dialog.addEventListener('close',function(){if (!dialog.open) cleanup();});
+  dialog.addEventListener('cancel',function(ev){ev.preventDefault();closeAnalyser();});
+  dialog.querySelector('#eg-analyser-close').addEventListener('click',closeAnalyser);
+  launch.addEventListener('click',function(ev){
+    ev.stopPropagation();
+    if (dialog.open) return;
+    if (typeof dialog.showModal !== 'function') { window.open(url,'_blank','noopener,noreferrer'); return; }
+    warmConnection();
+    loading.hidden = false;
+    status.textContent = 'جارٍ تحميل Pro Analyser…';
+    try { dialog.showModal(); } catch (_) { loading.hidden = true; window.open(url,'_blank','noopener,noreferrer'); return; }
+    document.body.classList.add('eg-analyser-active');
+    var current = ++session;
+    var frame = document.createElement('iframe');
+    frame.title = 'EG-Finance Pro Analyser';
+    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-downloads');
+    frame.referrerPolicy = 'no-referrer';
+    frame.style.visibility = 'hidden';
+    frame.addEventListener('load',function(){
+      if (current !== session || !dialog.open || frame.parentNode !== host) return;
+      clearTimeout(slowTimer);
+      // The cross-origin load event is not proof that React/data is fully ready.
+      // Keep the dark cover for a short paint grace period, then expose the frame.
+      frame.style.visibility = 'visible';
+      clearTimeout(revealTimer);
+      revealTimer = setTimeout(function(){
+        if (current === session && dialog.open && frame.parentNode === host) loading.hidden = true;
+      },160);
+    });
+    slowTimer = setTimeout(function(){
+      if (current === session && dialog.open) status.textContent = 'الاتصال يستغرق وقتًا أطول من المعتاد…';
+    },10000);
+    frame.src = url;
+    host.appendChild(frame);
+  });
+})();
+</script>
+<!-- /EG-ANALYSER-INTEGRATION -->
 </body>
 </html>
