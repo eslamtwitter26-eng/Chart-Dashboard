@@ -10,20 +10,16 @@ import type { GetBinanceKlinesMarket } from './getBinanceKlinesMarket';
 import type { GetBinanceKlinesSymbol } from './getBinanceKlinesSymbol';
 
 export type GetBinanceKlinesParams = {
-market: GetBinanceKlinesMarket;
-symbol: GetBinanceKlinesSymbol;
-interval: GetBinanceKlinesInterval;
-/**
- * @minimum 1
- * @maximum 1000
- */
-limit?: number;
-/**
- * @minimum 0
- */
-startTime?: number;
-/**
- * @minimum 0
- */
-endTime?: number;
+  market: GetBinanceKlinesMarket;
+  symbol: GetBinanceKlinesSymbol;
+  interval: GetBinanceKlinesInterval;
+  /**
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number;
+  /** @minimum 0 */
+  startTime?: number;
+  /** @minimum 0 */
+  endTime?: number;
 };

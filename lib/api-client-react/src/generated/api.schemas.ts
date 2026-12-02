@@ -200,7 +200,7 @@ export interface HealthStatus {
 }
 
 export type GetGoldHistoryParams = {
-interval: GetGoldHistoryInterval;
+  interval: GetGoldHistoryInterval;
 };
 
 export type GetGoldHistoryInterval = typeof GetGoldHistoryInterval[keyof typeof GetGoldHistoryInterval];
@@ -222,20 +222,16 @@ export const GetGoldHistoryInterval = {
 } as const;
 
 export type GetPaxgKlinesParams = {
-interval: GetPaxgKlinesInterval;
-/**
- * @minimum 1
- * @maximum 1000
- */
-limit?: number;
-/**
- * @minimum 0
- */
-startTime?: number;
-/**
- * @minimum 0
- */
-endTime?: number;
+  interval: GetPaxgKlinesInterval;
+  /**
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number;
+  /** @minimum 0 */
+  startTime?: number;
+  /** @minimum 0 */
+  endTime?: number;
 };
 
 export type GetPaxgKlinesInterval = typeof GetPaxgKlinesInterval[keyof typeof GetPaxgKlinesInterval];
@@ -260,22 +256,18 @@ export const GetPaxgKlinesInterval = {
 } as const;
 
 export type GetBinanceKlinesParams = {
-market: GetBinanceKlinesMarket;
-symbol: GetBinanceKlinesSymbol;
-interval: GetBinanceKlinesInterval;
-/**
- * @minimum 1
- * @maximum 1000
- */
-limit?: number;
-/**
- * @minimum 0
- */
-startTime?: number;
-/**
- * @minimum 0
- */
-endTime?: number;
+  market: GetBinanceKlinesMarket;
+  symbol: GetBinanceKlinesSymbol;
+  interval: GetBinanceKlinesInterval;
+  /**
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number;
+  /** @minimum 0 */
+  startTime?: number;
+  /** @minimum 0 */
+  endTime?: number;
 };
 
 export type GetBinanceKlinesMarket = typeof GetBinanceKlinesMarket[keyof typeof GetBinanceKlinesMarket];

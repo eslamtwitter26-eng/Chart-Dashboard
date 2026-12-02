@@ -8,18 +8,14 @@
 import type { GetPaxgKlinesInterval } from './getPaxgKlinesInterval';
 
 export type GetPaxgKlinesParams = {
-interval: GetPaxgKlinesInterval;
-/**
- * @minimum 1
- * @maximum 1000
- */
-limit?: number;
-/**
- * @minimum 0
- */
-startTime?: number;
-/**
- * @minimum 0
- */
-endTime?: number;
+  interval: GetPaxgKlinesInterval;
+  /**
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number;
+  /** @minimum 0 */
+  startTime?: number;
+  /** @minimum 0 */
+  endTime?: number;
 };

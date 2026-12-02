@@ -10,9 +10,14 @@ import {
   useQuery
 } from '@tanstack/react-query';
 import type {
+  DataTag,
+  DefinedInitialDataOptions,
+  DefinedUseQueryResult,
   MutationFunction,
+  QueryClient,
   QueryFunction,
   QueryKey,
+  UndefinedInitialDataOptions,
   UseMutationOptions,
   UseMutationResult,
   UseQueryOptions,
@@ -44,6 +49,26 @@ type AwaitedInput<T> = PromiseLike<T> | T;
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
+};
+
 
 const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
   const result = { queryKey } as T & { queryKey: K };
@@ -73,25 +98,11 @@ export const getTranslateDailyAnalysisUrl = () => {
  */
 export const translateDailyAnalysis = async (dailyAnalysisTranslationInput: DailyAnalysisTranslationInput, options?: Parameters<typeof customFetch>[1]): Promise<DailyAnalysisTranslation> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<DailyAnalysisTranslation>(getTranslateDailyAnalysisUrl(),
+  return customFetch<DailyAnalysisTranslation>(getTranslateDailyAnalysisUrl(),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(dailyAnalysisTranslationInput)
   }
 );}
@@ -134,18 +145,16 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type TranslateDailyAnalysisMutationError = ErrorType<void>
     export type TranslateDailyAnalysisMutationVariables = {data: BodyType<DailyAnalysisTranslationInput>}
 
-    /**
- * @summary Translate a Trading Central report and generate a source-based explanation
- */
+    /** @summary Translate a Trading Central report and generate a source-based explanation */
 export const useTranslateDailyAnalysis = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof translateDailyAnalysis>>, TError,TranslateDailyAnalysisMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- ): UseMutationResult<
+ , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof translateDailyAnalysis>>,
         TError,
         TranslateDailyAnalysisMutationVariables,
         TContext
       > => {
-      return useMutation(getTranslateDailyAnalysisMutationOptions(options));
+      return useMutation(getTranslateDailyAnalysisMutationOptions(options), queryClient);
     }
 
 export const getGetAccessStatusUrl = () => {
@@ -181,7 +190,7 @@ export const getGetAccessStatusQueryKey = () => {
     }
 
 
-export const getGetAccessStatusQueryOptions = <TData = Awaited<ReturnType<typeof getAccessStatus>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAccessStatus>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getGetAccessStatusQueryOptions = <TData = Awaited<ReturnType<typeof getAccessStatus>>, TError = ErrorType<void>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAccessStatus>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -196,25 +205,49 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAccessStatus>>, TError, TData> & { queryKey: QueryKey }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAccessStatus>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
 export type GetAccessStatusQueryResult = NonNullable<Awaited<ReturnType<typeof getAccessStatus>>>
 export type GetAccessStatusQueryError = ErrorType<void>
 
 
-/**
- * @summary Check whether the browser has an active allowlisted access session
- */
-
+/** @summary Check whether the browser has an active allowlisted access session */
 export function useGetAccessStatus<TData = Awaited<ReturnType<typeof getAccessStatus>>, TError = ErrorType<void>>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAccessStatus>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
-
- ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAccessStatus>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAccessStatus>>,
+          TError,
+          Awaited<ReturnType<typeof getAccessStatus>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Check whether the browser has an active allowlisted access session */
+export function useGetAccessStatus<TData = Awaited<ReturnType<typeof getAccessStatus>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAccessStatus>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAccessStatus>>,
+          TError,
+          Awaited<ReturnType<typeof getAccessStatus>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Check whether the browser has an active allowlisted access session */
+export function useGetAccessStatus<TData = Awaited<ReturnType<typeof getAccessStatus>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAccessStatus>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Check whether the browser has an active allowlisted access session */
+export function useGetAccessStatus<TData = Awaited<ReturnType<typeof getAccessStatus>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAccessStatus>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetAccessStatusQueryOptions(options)
 
-  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -238,25 +271,11 @@ export const getEnterWithAllowlistedEmailUrl = () => {
  */
 export const enterWithAllowlistedEmail = async (accessEmailRequest: AccessEmailRequest, options?: Parameters<typeof customFetch>[1]): Promise<AccessStatus> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<AccessStatus>(getEnterWithAllowlistedEmailUrl(),
+  return customFetch<AccessStatus>(getEnterWithAllowlistedEmailUrl(),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(accessEmailRequest)
   }
 );}
@@ -299,18 +318,16 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type EnterWithAllowlistedEmailMutationError = ErrorType<void>
     export type EnterWithAllowlistedEmailMutationVariables = {data: BodyType<AccessEmailRequest>}
 
-    /**
- * @summary Start a short-lived session when the submitted email is in the public allowlist
- */
+    /** @summary Start a short-lived session when the submitted email is in the public allowlist */
 export const useEnterWithAllowlistedEmail = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof enterWithAllowlistedEmail>>, TError,EnterWithAllowlistedEmailMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- ): UseMutationResult<
+ , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof enterWithAllowlistedEmail>>,
         TError,
         EnterWithAllowlistedEmailMutationVariables,
         TContext
       > => {
-      return useMutation(getEnterWithAllowlistedEmailMutationOptions(options));
+      return useMutation(getEnterWithAllowlistedEmailMutationOptions(options), queryClient);
     }
 
 export const getExitAccessSessionUrl = () => {
@@ -373,18 +390,16 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type ExitAccessSessionMutationError = ErrorType<unknown>
 
 
-    /**
- * @summary Clear the browser's access session cookie
- */
+    /** @summary Clear the browser's access session cookie */
 export const useExitAccessSession = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof exitAccessSession>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
- ): UseMutationResult<
+ , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof exitAccessSession>>,
         TError,
         void,
         TContext
       > => {
-      return useMutation(getExitAccessSessionMutationOptions(options));
+      return useMutation(getExitAccessSessionMutationOptions(options), queryClient);
     }
 
 export const getGetGoldHistoryUrl = (params: GetGoldHistoryParams,) => {
@@ -427,7 +442,7 @@ export const getGetGoldHistoryQueryKey = (params?: GetGoldHistoryParams,) => {
     }
 
 
-export const getGetGoldHistoryQueryOptions = <TData = Awaited<ReturnType<typeof getGoldHistory>>, TError = ErrorType<void>>(params: GetGoldHistoryParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getGoldHistory>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getGetGoldHistoryQueryOptions = <TData = Awaited<ReturnType<typeof getGoldHistory>>, TError = ErrorType<void>>(params: GetGoldHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGoldHistory>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -442,25 +457,49 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getGoldHistory>>, TError, TData> & { queryKey: QueryKey }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getGoldHistory>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
 export type GetGoldHistoryQueryResult = NonNullable<Awaited<ReturnType<typeof getGoldHistory>>>
 export type GetGoldHistoryQueryError = ErrorType<void>
 
 
-/**
- * @summary Independent real XAU/USD OHLC history, never TradingView widget data
- */
-
+/** @summary Independent real XAU/USD OHLC history, never TradingView widget data */
 export function useGetGoldHistory<TData = Awaited<ReturnType<typeof getGoldHistory>>, TError = ErrorType<void>>(
- params: GetGoldHistoryParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getGoldHistory>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
-
- ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+ params: GetGoldHistoryParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGoldHistory>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGoldHistory>>,
+          TError,
+          Awaited<ReturnType<typeof getGoldHistory>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Independent real XAU/USD OHLC history, never TradingView widget data */
+export function useGetGoldHistory<TData = Awaited<ReturnType<typeof getGoldHistory>>, TError = ErrorType<void>>(
+ params: GetGoldHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGoldHistory>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGoldHistory>>,
+          TError,
+          Awaited<ReturnType<typeof getGoldHistory>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Independent real XAU/USD OHLC history, never TradingView widget data */
+export function useGetGoldHistory<TData = Awaited<ReturnType<typeof getGoldHistory>>, TError = ErrorType<void>>(
+ params: GetGoldHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGoldHistory>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Independent real XAU/USD OHLC history, never TradingView widget data */
+export function useGetGoldHistory<TData = Awaited<ReturnType<typeof getGoldHistory>>, TError = ErrorType<void>>(
+ params: GetGoldHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGoldHistory>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetGoldHistoryQueryOptions(params,options)
 
-  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -511,7 +550,7 @@ export const getGetPaxgKlinesQueryKey = (params?: GetPaxgKlinesParams,) => {
     }
 
 
-export const getGetPaxgKlinesQueryOptions = <TData = Awaited<ReturnType<typeof getPaxgKlines>>, TError = ErrorType<void>>(params: GetPaxgKlinesParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getPaxgKlines>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getGetPaxgKlinesQueryOptions = <TData = Awaited<ReturnType<typeof getPaxgKlines>>, TError = ErrorType<void>>(params: GetPaxgKlinesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPaxgKlines>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -526,25 +565,49 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPaxgKlines>>, TError, TData> & { queryKey: QueryKey }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPaxgKlines>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
 export type GetPaxgKlinesQueryResult = NonNullable<Awaited<ReturnType<typeof getPaxgKlines>>>
 export type GetPaxgKlinesQueryError = ErrorType<void>
 
 
-/**
- * @summary Fetch Binance PAXG/USDT klines through the authenticated server
- */
-
+/** @summary Fetch Binance PAXG/USDT klines through the authenticated server */
 export function useGetPaxgKlines<TData = Awaited<ReturnType<typeof getPaxgKlines>>, TError = ErrorType<void>>(
- params: GetPaxgKlinesParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getPaxgKlines>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
-
- ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+ params: GetPaxgKlinesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPaxgKlines>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPaxgKlines>>,
+          TError,
+          Awaited<ReturnType<typeof getPaxgKlines>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Fetch Binance PAXG/USDT klines through the authenticated server */
+export function useGetPaxgKlines<TData = Awaited<ReturnType<typeof getPaxgKlines>>, TError = ErrorType<void>>(
+ params: GetPaxgKlinesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPaxgKlines>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPaxgKlines>>,
+          TError,
+          Awaited<ReturnType<typeof getPaxgKlines>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Fetch Binance PAXG/USDT klines through the authenticated server */
+export function useGetPaxgKlines<TData = Awaited<ReturnType<typeof getPaxgKlines>>, TError = ErrorType<void>>(
+ params: GetPaxgKlinesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPaxgKlines>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Fetch Binance PAXG/USDT klines through the authenticated server */
+export function useGetPaxgKlines<TData = Awaited<ReturnType<typeof getPaxgKlines>>, TError = ErrorType<void>>(
+ params: GetPaxgKlinesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPaxgKlines>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetPaxgKlinesQueryOptions(params,options)
 
-  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -595,7 +658,7 @@ export const getGetBinanceKlinesQueryKey = (params?: GetBinanceKlinesParams,) =>
     }
 
 
-export const getGetBinanceKlinesQueryOptions = <TData = Awaited<ReturnType<typeof getBinanceKlines>>, TError = ErrorType<void>>(params: GetBinanceKlinesParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getBinanceKlines>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getGetBinanceKlinesQueryOptions = <TData = Awaited<ReturnType<typeof getBinanceKlines>>, TError = ErrorType<void>>(params: GetBinanceKlinesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBinanceKlines>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -610,25 +673,49 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBinanceKlines>>, TError, TData> & { queryKey: QueryKey }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBinanceKlines>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
 export type GetBinanceKlinesQueryResult = NonNullable<Awaited<ReturnType<typeof getBinanceKlines>>>
 export type GetBinanceKlinesQueryError = ErrorType<void>
 
 
-/**
- * @summary Fetch allowlisted Binance spot or futures candles through the authenticated server
- */
-
+/** @summary Fetch allowlisted Binance spot or futures candles through the authenticated server */
 export function useGetBinanceKlines<TData = Awaited<ReturnType<typeof getBinanceKlines>>, TError = ErrorType<void>>(
- params: GetBinanceKlinesParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getBinanceKlines>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
-
- ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+ params: GetBinanceKlinesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBinanceKlines>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBinanceKlines>>,
+          TError,
+          Awaited<ReturnType<typeof getBinanceKlines>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Fetch allowlisted Binance spot or futures candles through the authenticated server */
+export function useGetBinanceKlines<TData = Awaited<ReturnType<typeof getBinanceKlines>>, TError = ErrorType<void>>(
+ params: GetBinanceKlinesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBinanceKlines>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBinanceKlines>>,
+          TError,
+          Awaited<ReturnType<typeof getBinanceKlines>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Fetch allowlisted Binance spot or futures candles through the authenticated server */
+export function useGetBinanceKlines<TData = Awaited<ReturnType<typeof getBinanceKlines>>, TError = ErrorType<void>>(
+ params: GetBinanceKlinesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBinanceKlines>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Fetch allowlisted Binance spot or futures candles through the authenticated server */
+export function useGetBinanceKlines<TData = Awaited<ReturnType<typeof getBinanceKlines>>, TError = ErrorType<void>>(
+ params: GetBinanceKlinesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBinanceKlines>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetBinanceKlinesQueryOptions(params,options)
 
-  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -673,7 +760,7 @@ export const getHealthCheckQueryKey = () => {
     }
 
 
-export const getHealthCheckQueryOptions = <TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getHealthCheckQueryOptions = <TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -688,7 +775,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData> & { queryKey: QueryKey }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
 export type HealthCheckQueryResult = NonNullable<Awaited<ReturnType<typeof healthCheck>>>
@@ -696,17 +783,53 @@ export type HealthCheckQueryError = ErrorType<unknown>
 
 
 /**
+ * Returns server health status
  * @summary Health check
  */
-
 export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
-
- ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof healthCheck>>,
+          TError,
+          Awaited<ReturnType<typeof healthCheck>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Returns server health status
+ * @summary Health check
+ */
+export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof healthCheck>>,
+          TError,
+          Awaited<ReturnType<typeof healthCheck>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Returns server health status
+ * @summary Health check
+ */
+export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Returns server health status
+ * @summary Health check
+ */
+export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getHealthCheckQueryOptions(options)
 
-  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

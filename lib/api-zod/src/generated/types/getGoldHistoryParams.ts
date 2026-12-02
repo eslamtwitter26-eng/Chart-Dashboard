@@ -8,5 +8,5 @@
 import type { GetGoldHistoryInterval } from './getGoldHistoryInterval';
 
 export type GetGoldHistoryParams = {
-interval: GetGoldHistoryInterval;
+  interval: GetGoldHistoryInterval;
 };

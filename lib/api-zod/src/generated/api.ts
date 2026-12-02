@@ -104,7 +104,7 @@ export const enterWithAllowlistedEmailBodyEmailMax = 254;
 
 
 export const EnterWithAllowlistedEmailBody = zod.object({
-  "email": zod.string().email().max(enterWithAllowlistedEmailBodyEmailMax)
+  "email": zod.email().max(enterWithAllowlistedEmailBodyEmailMax)
 })
 
 export const EnterWithAllowlistedEmailResponse = zod.object({
@@ -133,11 +133,11 @@ export const GetGoldHistoryResponse = zod.object({
   "currency": zod.string(),
   "unit": zod.string(),
   "fetchedAt": zod.coerce.date(),
-  "refreshSeconds": zod.number().int(),
-  "discardedBars": zod.number().int().describe('Historical provider rows omitted for invalid OHLC or ambiguous duplicate times'),
+  "refreshSeconds": zod.int(),
+  "discardedBars": zod.int().describe('Historical provider rows omitted for invalid OHLC or ambiguous duplicate times'),
   "dataQualityNote": zod.string(),
   "bars": zod.array(zod.object({
-  "time": zod.number().int().describe('UTC Unix seconds at candle OPEN, not quote-update time'),
+  "time": zod.int().describe('UTC Unix seconds at candle OPEN, not quote-update time'),
   "open": zod.number(),
   "high": zod.number(),
   "low": zod.number(),
@@ -150,6 +150,7 @@ export const GetGoldHistoryResponse = zod.object({
  * @summary Fetch Binance PAXG/USDT klines through the authenticated server
  */
 export const getPaxgKlinesQueryLimitDefault = 1000;
+export const getPaxgKlinesQueryLimitMin = 1;
 export const getPaxgKlinesQueryLimitMax = 1000;
 
 export const getPaxgKlinesQueryStartTimeMin = 0;
@@ -160,7 +161,7 @@ export const getPaxgKlinesQueryEndTimeMin = 0;
 
 export const GetPaxgKlinesQueryParams = zod.object({
   "interval": zod.enum(['1m', '3m', '5m', '15m', '30m', '1h', '2h', '4h', '6h', '8h', '12h', '1d', '3d', '1w', '1M']),
-  "limit": zod.coerce.number().int().min(1).max(getPaxgKlinesQueryLimitMax).default(getPaxgKlinesQueryLimitDefault),
+  "limit": zod.coerce.number().int().min(getPaxgKlinesQueryLimitMin).max(getPaxgKlinesQueryLimitMax).default(getPaxgKlinesQueryLimitDefault),
   "startTime": zod.coerce.number().int().min(getPaxgKlinesQueryStartTimeMin).optional(),
   "endTime": zod.coerce.number().int().min(getPaxgKlinesQueryEndTimeMin).optional()
 })
@@ -169,7 +170,7 @@ export const GetPaxgKlinesResponse = zod.object({
   "symbol": zod.literal("PAXGUSDT"),
   "interval": zod.enum(['1m', '3m', '5m', '15m', '30m', '1h', '2h', '4h', '6h', '8h', '12h', '1d', '3d', '1w', '1M']),
   "bars": zod.array(zod.object({
-  "openTime": zod.number().int().describe('Binance candle opening time in milliseconds since Unix epoch'),
+  "openTime": zod.int().describe('Binance candle opening time in milliseconds since Unix epoch'),
   "open": zod.number(),
   "high": zod.number(),
   "low": zod.number(),
@@ -183,6 +184,7 @@ export const GetPaxgKlinesResponse = zod.object({
  * @summary Fetch allowlisted Binance spot or futures candles through the authenticated server
  */
 export const getBinanceKlinesQueryLimitDefault = 1000;
+export const getBinanceKlinesQueryLimitMin = 1;
 export const getBinanceKlinesQueryLimitMax = 1000;
 
 export const getBinanceKlinesQueryStartTimeMin = 0;
@@ -195,7 +197,7 @@ export const GetBinanceKlinesQueryParams = zod.object({
   "market": zod.enum(['spot', 'futures']),
   "symbol": zod.enum(['XAUUSDT', 'XAGUSDT', 'BTCUSDT', 'PAXGUSDT']),
   "interval": zod.enum(['1m', '3m', '5m', '15m', '30m', '1h', '2h', '4h', '6h', '8h', '12h', '1d', '3d', '1w', '1M']),
-  "limit": zod.coerce.number().int().min(1).max(getBinanceKlinesQueryLimitMax).default(getBinanceKlinesQueryLimitDefault),
+  "limit": zod.coerce.number().int().min(getBinanceKlinesQueryLimitMin).max(getBinanceKlinesQueryLimitMax).default(getBinanceKlinesQueryLimitDefault),
   "startTime": zod.coerce.number().int().min(getBinanceKlinesQueryStartTimeMin).optional(),
   "endTime": zod.coerce.number().int().min(getBinanceKlinesQueryEndTimeMin).optional()
 })
@@ -205,7 +207,7 @@ export const GetBinanceKlinesResponse = zod.object({
   "market": zod.enum(['spot', 'futures']),
   "interval": zod.enum(['1m', '3m', '5m', '15m', '30m', '1h', '2h', '4h', '6h', '8h', '12h', '1d', '3d', '1w', '1M']),
   "bars": zod.array(zod.object({
-  "openTime": zod.number().int().describe('Binance candle opening time in milliseconds since Unix epoch'),
+  "openTime": zod.int().describe('Binance candle opening time in milliseconds since Unix epoch'),
   "open": zod.number(),
   "high": zod.number(),
   "low": zod.number(),
